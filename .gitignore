@@ -1,0 +1,21 @@
+@"
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/
+.idea/
+*.log
+*.db
+*.sqlite3
+chroma_db/
+postgres_data/
+.DS_Store
+credentials.json
+*.pem
+*.key
+"@ | Set-Content -Path .gitignore -Encoding ascii
