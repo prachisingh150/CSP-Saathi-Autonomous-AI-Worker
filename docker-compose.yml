@@ -1,0 +1,44 @@
+services:
+
+  postgres:
+
+    image: postgres:16
+
+    container_name: csp_saathi_postgres
+
+    restart: unless-stopped
+
+    environment:
+
+      POSTGRES_DB: ${POSTGRES_DB:?Database name required}
+
+      POSTGRES_USER: ${POSTGRES_USER:?Database user required}
+
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Database password required}
+
+    ports:
+
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+
+    volumes:
+
+      - csp_postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+
+      interval: 5s
+
+      timeout: 5s
+
+      retries: 10
+
+      start_period: 10s
+
+
+volumes:
+
+  csp_postgres_data:

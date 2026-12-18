@@ -1,0 +1,6 @@
+service_id,service_name,commission
+SRV001,Cash Withdrawal,5
+SRV002,Cash Deposit,4
+SRV003,Bill Payment,8
+SRV004,Money Transfer Assistance,10
+SRV005,Account Opening Assistance,50

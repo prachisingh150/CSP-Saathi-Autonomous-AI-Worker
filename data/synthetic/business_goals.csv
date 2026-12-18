@@ -1,0 +1,4 @@
+goal_id,goal_name,metric,baseline_value,target_value,comparison,unit,start_date,end_date,required_improvement
+GOAL001,Increase Monthly Income,monthly_income,17000,19550.0,>=,INR,2026-12-01,2026-12-30,2550.0
+GOAL002,Increase Active Customers,active_customers,350,400.0,>=,COUNT,2026-12-01,2026-12-30,50.0
+GOAL003,Reduce Unresolved Requests,unresolved_requests,45,15.0,<=,COUNT,2026-12-01,2026-12-30,30.0

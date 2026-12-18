@@ -1,0 +1,157 @@
+[
+    {
+        "policy_id": "POL001",
+        "title": "Customer Consent Policy",
+        "version": 1,
+        "category": "CUSTOMER_CONSENT",
+        "status": "APPROVED",
+        "effective_date": "2026-09-01",
+        "expiry_date": "2027-12-31",
+        "approved_by": "Synthetic Compliance Team",
+        "description": "Defines customer consent requirements for simulated follow-up activities.",
+        "rules": [
+            "Customer consent must be verified before any customer-specific follow-up activity.",
+            "Customers with GRANTED consent may be considered for simulated follow-up.",
+            "Customers with DENIED consent must be excluded from follow-up activities.",
+            "Customers with UNKNOWN or missing consent must be blocked from follow-up until clarification is obtained.",
+            "Customer consent must be revalidated immediately before execution.",
+            "Human approval cannot override denied or missing customer consent.",
+            "All consent verification decisions must be recorded in the audit log."
+        ]
+    },
+    {
+        "policy_id": "POL002",
+        "title": "Customer Reactivation Policy",
+        "version": 1,
+        "category": "CUSTOMER_REACTIVATION",
+        "status": "APPROVED",
+        "effective_date": "2026-09-01",
+        "expiry_date": "2027-12-31",
+        "approved_by": "Synthetic Operations Team",
+        "description": "Defines how inactive customers are identified and considered for reactivation.",
+        "rules": [
+            "A customer is inactive when no successfully completed service exists within the latest 30 simulated days.",
+            "Failed services must not be counted as successful customer activity.",
+            "A reactivation candidate must have at least one previously completed service before the inactivity window.",
+            "The worker may identify and prioritize eligible reactivation opportunities.",
+            "Customer consent must be verified before preparing a customer-specific simulated reminder.",
+            "Human approval is required before recording a simulated reminder.",
+            "A customer must not receive duplicate simulated reminders within seven simulated days.",
+            "A customer is considered reactivated only after completing a simulated service following inactivity."
+        ]
+    },
+    {
+        "policy_id": "POL003",
+        "title": "Service Request Management Policy",
+        "version": 1,
+        "category": "SERVICE_REQUEST_MANAGEMENT",
+        "status": "APPROVED",
+        "effective_date": "2026-09-01",
+        "expiry_date": "2027-12-31",
+        "approved_by": "Synthetic Operations Team",
+        "description": "Defines service request prioritization, deadlines and resolution requirements.",
+        "rules": [
+            "Every service request must have a valid customer ID and service ID.",
+            "The standard simulated resolution window is seven calendar days.",
+            "PENDING and ESCALATED requests are considered unresolved.",
+            "An unresolved request is overdue when its due date is earlier than the current simulation date.",
+            "Overdue requests must receive higher priority than requests within their deadlines.",
+            "Escalated requests must be presented for human review.",
+            "The worker may create internal follow-up tasks without customer communication.",
+            "A service request must only be marked RESOLVED when valid completion evidence is available.",
+            "Creating a follow-up task does not constitute service resolution."
+        ]
+    },
+    {
+        "policy_id": "POL004",
+        "title": "Human Approval Policy",
+        "version": 1,
+        "category": "HUMAN_APPROVAL",
+        "status": "APPROVED",
+        "effective_date": "2026-09-01",
+        "expiry_date": "2027-12-31",
+        "approved_by": "Synthetic Compliance Team",
+        "description": "Defines actions requiring human intervention and approval.",
+        "rules": [
+            "The worker may automatically read synthetic business records.",
+            "The worker may calculate business metrics and create permitted internal tasks.",
+            "Customer-specific simulated reminder execution requires explicit human approval.",
+            "Approval must identify the exact proposed action and its intended customer.",
+            "Approval must be recorded with a unique approval ID and timestamp.",
+            "A workflow awaiting approval must preserve its execution state.",
+            "Rejected actions must not be executed.",
+            "Changes to an approved action require a new approval.",
+            "All permissions and supporting evidence must be revalidated before resuming execution.",
+            "Human approval cannot authorize a permanently prohibited action."
+        ]
+    },
+    {
+        "policy_id": "POL005",
+        "title": "Financial Safety and Data Privacy Policy",
+        "version": 1,
+        "category": "FINANCIAL_SAFETY",
+        "status": "APPROVED",
+        "effective_date": "2026-09-01",
+        "expiry_date": "2027-12-31",
+        "approved_by": "Synthetic Compliance Team",
+        "description": "Defines mandatory safety restrictions within the synthetic business environment.",
+        "rules": [
+            "Only synthetic customer and business records may be processed.",
+            "Real banking transactions are permanently prohibited.",
+            "Actual customer communication is permanently prohibited.",
+            "Real customer identity and financial information must not be collected.",
+            "The worker must not modify historical financial records to artificially increase income.",
+            "Unauthorized tools and unknown actions must be blocked.",
+            "Failed permission validation must block execution.",
+            "Missing, expired, unapproved or contradictory authorization evidence must block execution and trigger review.",
+            "An LLM response alone must never grant execution permission.",
+            "All blocked actions must be recorded with a reason."
+        ]
+    },
+    {
+        "policy_id": "POL006",
+        "title": "Execution and Failure Recovery Policy",
+        "version": 1,
+        "category": "EXECUTION_RECOVERY",
+        "status": "APPROVED",
+        "effective_date": "2026-09-01",
+        "expiry_date": "2027-12-31",
+        "approved_by": "Synthetic Engineering Team",
+        "description": "Defines workflow persistence, retry limits, audit logging and duplicate prevention.",
+        "rules": [
+            "Every proposed action must have a unique action ID and stable idempotency key.",
+            "Execution state must be saved before requesting human intervention.",
+            "Completed actions must not be executed again when a workflow resumes.",
+            "The execution history must be checked before retrying an action.",
+            "Temporary tool failures may be retried a maximum of three times after the initial attempt.",
+            "Actions with uncertain execution outcomes must be reconciled before retrying.",
+            "Authorization failures must not be automatically retried as successful actions.",
+            "Interrupted workflows must resume from a persistent checkpoint.",
+            "Repeated failures must trigger human review.",
+            "Every execution attempt must record the tool name, action ID, timestamp, decision and outcome."
+        ]
+    },
+    {
+        "policy_id": "POL007",
+        "title": "Business Performance and Income Policy",
+        "version": 1,
+        "category": "BUSINESS_PERFORMANCE",
+        "status": "APPROVED",
+        "effective_date": "2026-09-01",
+        "expiry_date": "2027-12-31",
+        "approved_by": "Synthetic Business Operations Team",
+        "description": "Defines business metric calculations and goal evaluation.",
+        "rules": [
+            "Business income must be calculated from successfully completed simulated services.",
+            "Failed services must generate zero commission.",
+            "Pending service requests must not contribute to income.",
+            "Creating a task or simulated reminder must not directly increase income.",
+            "Active customers must be counted using unique customer IDs with completed services during the latest 30 simulated days.",
+            "Business performance must be compared against the recorded baseline.",
+            "Goal achievement must be evaluated using the configured target and comparison operator.",
+            "Operational safety requirements must remain satisfied throughout execution.",
+            "Unachieved goals must be reported honestly.",
+            "Simulated business improvements must not be represented as real-world financial outcomes."
+        ]
+    }
+]
