@@ -1,4 +1,5 @@
 import json
+import sys
 from datetime import date
 from pathlib import Path
 
@@ -75,7 +76,7 @@ def load_policies():
             "Policy file is empty."
         )
 
-    print(f"Loaded {len(policies)} operating policies")
+    print(f"Loaded {len(policies)} operating policies", file=sys.stderr, flush=True)
 
     return policies
 
@@ -210,7 +211,9 @@ def validate_all_policies(policies, reference_date):
         seen_ids.add(policy_id)
 
         print(
-            f"[PASS] {policy_id} - {policy['title']}"
+            f"[PASS] {policy_id} - {policy['title']}",
+            file=sys.stderr,
+            flush=True
         )
 
     missing_policies = EXPECTED_POLICY_IDS - seen_ids
