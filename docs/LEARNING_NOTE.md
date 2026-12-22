@@ -1,100 +1,33 @@
-# Learning Note
+# CSP Saathi | What I learned about safe retries
 
-## Day 1 — Business Data and Reliability
+## The problem
 
-### Concepts Explored
+An operator can lose the connection just after clicking **Run simulation**. If the result was already saved, a second click could duplicate the work. I explored idempotency, which means that repeating the same approved action should preserve its original result. Each attempt should still appear in the audit log.
 
-- Reproducible synthetic data generation
-- Relational database design
-- Referential integrity
-- Transactional data ingestion
-- Idempotency
-- Policy validation
-- Deterministic business analytics
+## What I tried and what failed
 
-## Development Observations
+I tested the executor's rollback path. During one full test run, `test_audit_rollback` failed at the assertion comparing the expected and recorded audit entries. The other 251 tests passed. The shortened output hid the differing field, so I cannot identify the precise cause from that log.
 
-### 1. Missing Operating Procedure File
+I checked the audit tests separately after revising the executor. All three passed, including rollback, reuse and retry. The full suite at that stage returned to 252 passing tests and six passing subtests.
 
-The policy validator initially failed because the expected
-JSON document was unavailable.
+## What changed in the workflow
 
-After creating the file, validation failed again because
-the document was empty.
+The worker now saves review outputs for the approved run. On replay it can retrieve the original request list, customer list and income analysis even if the source data has changed. The operator can see which work was saved and which was reused. A changed plan or mismatched decision prevents the old snapshot from being displayed as current.
 
-The operating procedures were subsequently added and
-policy validation was tested using valid and invalid inputs.
+I also learned to distinguish a known failure from an uncertain outcome. A temporary lock failure can trigger limited retries. If the outcome is unknown, the API stops for review. Before retrying, I would check the saved result and the audit log.
 
-### Learning
+## How I verified the behavior
 
-A document's existence alone does not establish that
-it contains valid or usable evidence.
+- In Studio, the first attempt showed three SIMULATED entries. The second showed three REUSED entries.
+- I compared the saved outputs with API responses and ran the browser checks. The execution check verified five pending requests, five inactive customers and five service rows. The income totals fell from ₹21,000 to ₹17,000.
+- The final recorded local suite passed 276 tests and six subtests. These checks used synthetic data. They do not establish how an external banking system would handle retries.
 
-The system must verify document structure, required
-metadata and operational validity.
+The [reference trace](../traces/reference_run.json) uses mocked decisions and separate rollback branches. Its injected lock failure ends in REVIEW_REQUIRED. The later successful branch starts from a reset test fixture.
 
----
+## My contribution and AI assistance
 
-### 2. PostgreSQL Port Binding Failure
+I assembled the prototype locally, ran the database, API and browser checks, and used the results to test approval, replay and failure handling. I used ChatGPT for design suggestions, code and test generation, debugging, simulation assumptions and documentation.
 
-The initial Docker Compose configuration attempted to
-publish PostgreSQL through host port 5433.
+## What I would test next
 
-Windows rejected the port binding.
-
-The host port configuration was changed, and PostgreSQL
-was subsequently initialized successfully.
-
-### Learning
-
-Container ports and host ports serve different purposes.
-Environment-based configuration makes deployment settings
-easier to change.
-
----
-
-### 3. Customer Inactivity and Reactivation
-
-The synthetic business environment contains 500 registered
-customers and 350 currently active customers.
-
-Although 150 customers are inactive, only 130 have
-previously completed a service.
-
-The remaining 20 customers have no successful historical
-activity.
-
-### Learning
-
-Customer inactivity and customer reactivation eligibility
-require different business definitions.
-
-Previous activity and consent must be considered before
-proposing customer-specific follow-up actions.
-
----
-
-### 4. Automated Testing
-
-A total of 42 automated tests were executed successfully.
-
-The tests cover business performance, customer activity,
-consent classification, service requests, business goals
-and operating procedure validation.
-
-### Learning
-
-Negative test cases are important for verifying that
-invalid inputs and unreliable operating procedures
-are rejected.
-
----
-
-## Further Exploration
-
-- Fail-closed authorization
-- Persistent agent checkpoints
-- Human-in-the-loop execution
-- Idempotent tool execution
-- Semantic policy retrieval
-- Model routing and evaluation
+I would interrupt the connection after a database commit but before the browser receives the response. After reconnecting, I would check that the operator can recover the saved result and that a second attempt creates no duplicate work.

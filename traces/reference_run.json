@@ -1,0 +1,132 @@
+{
+  "scope": "Isolated synthetic reference copy. Mocked decisions. Independent rollback branches. No live customer activity.",
+  "events": [
+    {
+      "mcp": "get_income_summary",
+      "outcome": "returned"
+    },
+    {
+      "mcp": "get_customer_summary",
+      "outcome": "returned"
+    },
+    {
+      "mcp": "get_request_summary",
+      "outcome": "returned"
+    },
+    {
+      "mcp": "get_business_goals",
+      "outcome": "returned"
+    },
+    {
+      "review_saved": "8c9573a9-770f-46b2-a266-54d6c766dc99"
+    },
+    {
+      "test_input": "",
+      "status": "WAITING_FOR_APPROVAL"
+    },
+    {
+      "test_input": "REJECT",
+      "status": "REJECTED"
+    },
+    {
+      "reset": "Rolled back rejection test branch to pending fixture"
+    },
+    {
+      "test_input": "APPROVE",
+      "recorded": "APPROVE"
+    },
+    {
+      "injected": "LockNotAvailable",
+      "error": "REVIEW_REQUIRED: retry limit reached.",
+      "pending": 1
+    },
+    {
+      "attempts": [
+        [
+          1,
+          "RETRY_PENDING"
+        ],
+        [
+          2,
+          "RETRY_PENDING"
+        ],
+        [
+          3,
+          "RETRY_PENDING"
+        ],
+        [
+          4,
+          "REVIEW_REQUIRED"
+        ]
+      ]
+    },
+    {
+      "reset": "Rolled back injected failure test branch to approved fixture"
+    },
+    {
+      "mcp": "get_income_summary",
+      "outcome": "returned"
+    },
+    {
+      "mcp": "get_customer_summary",
+      "outcome": "returned"
+    },
+    {
+      "mcp": "get_request_summary",
+      "outcome": "returned"
+    },
+    {
+      "mcp": "get_business_goals",
+      "outcome": "returned"
+    },
+    {
+      "status": "COMPLETED",
+      "tasks": [
+        "REVIEW_BACKLOG",
+        "REVIEW_REACTIVATION",
+        "REVIEW_SERVICE_INCOME"
+      ],
+      "brief": {
+        "mode": "RULES",
+        "focus": "unresolved_requests",
+        "rules_ms": 0.0422,
+        "text": "Pending requests limit se 30.00 zyada hain. Sabse purani requests pehle review karein."
+      }
+    },
+    {
+      "audit": [
+        [
+          1,
+          "REVIEW_BACKLOG",
+          "SIMULATED"
+        ],
+        [
+          1,
+          "REVIEW_REACTIVATION",
+          "SIMULATED"
+        ],
+        [
+          1,
+          "REVIEW_SERVICE_INCOME",
+          "SIMULATED"
+        ],
+        [
+          2,
+          "REVIEW_BACKLOG",
+          "REUSED"
+        ],
+        [
+          2,
+          "REVIEW_REACTIVATION",
+          "REUSED"
+        ],
+        [
+          2,
+          "REVIEW_SERVICE_INCOME",
+          "REUSED"
+        ]
+      ],
+      "history_rows": 3
+    }
+  ]
+}

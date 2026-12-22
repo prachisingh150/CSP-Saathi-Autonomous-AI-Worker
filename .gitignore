@@ -1,21 +1,45 @@
-@"
+# Virtual environments
 .venv/
 venv/
+
+# Environment variables
 .env
 .env.*
 !.env.example
+
+# Python cache
 __pycache__/
 *.py[cod]
 .pytest_cache/
+
+# IDE settings
 .vscode/
 .idea/
+
+# Logs
 *.log
+
+# Local databases
 *.db
+*.sqlite
 *.sqlite3
 chroma_db/
 postgres_data/
+
+# Operating system files
 .DS_Store
+Thumbs.db
+
+# Credentials
 credentials.json
 *.pem
 *.key
-"@ | Set-Content -Path .gitignore -Encoding ascii
+
+# Test coverage
+.coverage
+htmlcov/
+
+# Build files
+build/
+dist/
+*.egg-info/

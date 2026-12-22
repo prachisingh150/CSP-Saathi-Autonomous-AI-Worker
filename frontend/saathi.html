@@ -1,0 +1,1985 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CSP Saathi · Business overview</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f4f6f9;
+      color: #172843;
+      font:
+        15px/1.5 system-ui,
+        sans-serif;
+    }
+    header {
+      background: #112744;
+      color: white;
+    }
+    nav,
+    main {
+      width: min(1140px, 92%);
+      margin: auto;
+    }
+    nav,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    nav {
+      min-height: 76px;
+      padding: 12px 0;
+    }
+    strong {
+      font-size: 21px;
+      letter-spacing: -0.6px;
+    }
+    strong span {
+      color: #77deca;
+    }
+    small,
+    .sub {
+      color: #556680;
+      font-size: 13px;
+    }
+    nav small {
+      color: #a8eadd;
+    }
+    main {
+      padding: 32px 0;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(26px, 4vw, 34px);
+      letter-spacing: -1px;
+    }
+    h2 {
+      font-size: 18px;
+      letter-spacing: -0.3px;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      border-radius: 9px;
+      border: 1px solid #ced7e3;
+      padding: 10px 13px;
+      background: white;
+      color: inherit;
+      max-width: 100%;
+    }
+    button {
+      cursor: pointer;
+      background: #12695f;
+      border-color: transparent;
+      color: white;
+      font-weight: 600;
+    }
+    button:hover {
+      filter: brightness(1.12);
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+    nav button {
+      background: #294563;
+      font-size: 14px;
+    }
+    article,
+    aside {
+      background: white;
+      padding: 23px;
+      border: 1px solid #dfe5ed;
+      border-radius: 16px;
+    }
+    #gate {
+      max-width: 460px;
+      margin: 9vh auto;
+      padding: 30px;
+      border-top: 4px solid #138574;
+    }
+    #gate p,
+    label,
+    #gate button,
+    #gate input {
+      display: block;
+      margin-top: 16px;
+      width: 100%;
+    }
+    #gate input {
+      margin-top: 6px;
+    }
+    #error {
+      color: #a23619;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+    #priority {
+      margin: 22px 0;
+      background: #e0f3ee;
+      border-color: #b6e0d6;
+      color: #125d50;
+    }
+    #priority b {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+    }
+    #focus {
+      font-size: 21px;
+      font-weight: 700;
+    }
+    #cards,
+    .split {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .split {
+      margin-top: 18px;
+      grid-template-columns: 1.4fr 1fr;
+    }
+    .split article {
+      min-width: 0;
+    }
+    .value {
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      font-variant-numeric: tabular-nums;
+      margin: 10px 0;
+    }
+    .track {
+      height: 9px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #e7ecf2;
+      display: flex;
+      margin: 18px 0 10px;
+    }
+    .track i {
+      background: #188675;
+    }
+    .track .over {
+      background: #e99c45;
+    }
+    .warn {
+      color: #99561d;
+    }
+    .scroll {
+      overflow: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 14px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    td,
+    th {
+      padding: 13px 8px;
+      border-bottom: 1px solid #e6ebf1;
+    }
+    th {
+      font-size: 12px;
+      color: #526481;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    #question {
+      width: 100%;
+      margin: 14px 0;
+    }
+    #chat label {
+      margin: 0;
+      width: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+    }
+    #answer {
+      margin-top: 16px;
+      overflow-wrap: anywhere;
+    }
+    #mode {
+      display: block;
+      margin-top: 6px;
+    }
+    footer {
+      margin-top: 22px;
+      font-size: 13px;
+      color: #576986;
+    }
+    select {
+      font-size: 13px;
+    }
+    @media (max-width: 840px) {
+      .split,
+      #cards {
+        grid-template-columns: 1fr;
+      }
+      article,
+      aside {
+        padding: 17px;
+      }
+      main {
+        padding-top: 20px;
+      }
+      .value {
+        font-size: 28px;
+      }
+    }
+    [hidden] {
+      display: none !important;
+    }
+    #menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid #ced8e2;
+      padding-bottom: 12px;
+    }
+    a {
+      color: #146457;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    #menu a {
+      font-size: 14px;
+      color: #41526b;
+      padding: 10px 13px;
+      border-radius: 9px;
+    }
+    #menu a.active {
+      background: #142e50;
+      color: white;
+    }
+    .page > article,
+    .page > aside,
+    #picker {
+      margin-top: 18px;
+    }
+    .kicker {
+      color: #107365;
+      font-size: 12px;
+      letter-spacing: 1.4px;
+      font-weight: 750;
+      text-transform: uppercase;
+    }
+    .lesson {
+      margin-top: 6px;
+      color: #4b6076;
+      max-width: 78ch;
+    }
+    #picker {
+      background: #e5edf6;
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin: 0 0 20px;
+    }
+    #picker select {
+      max-width: min(100%, 450px);
+    }
+    #badge {
+      background: #fff;
+      color: #115e55;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    #notice,
+    #error {
+      position: sticky;
+      top: 4px;
+      z-index: 3;
+    }
+    #notice:not(:empty),
+    #error:not(:empty) {
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      background: #fff2d2;
+      color: #724010;
+    }
+    details {
+      border-top: 1px solid #dde4ed;
+      margin-top: 14px;
+      padding: 12px 0 0;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    details p {
+      white-space: pre-line;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+    #deny {
+      background: #9d3c3c;
+    }
+    .line {
+      padding: 15px 0;
+      border-bottom: 1px solid #e4eaf1;
+    }
+    #runinfo,
+    #receipt {
+      overflow-wrap: anywhere;
+    }
+    .next {
+      display: inline-block;
+      margin-top: 18px;
+    }
+    .number {
+      color: #167368;
+      font-size: 24px;
+      font-weight: 700;
+    }
+    #chat {
+      max-width: 690px;
+    }
+    #answer {
+      font-size: 18px;
+    }
+    @media (max-width: 650px) {
+      #menu a {
+        font-size: 13px;
+        padding: 7px;
+      }
+      nav {
+        gap: 6px;
+      }
+    }
+    body {
+      background: #f3f6f8;
+      color: #172d42;
+    }
+    header {
+      background: #102c38;
+    }
+    nav {
+      width: 94%;
+      max-width: none;
+      min-height: 70px;
+    }
+    nav strong:before {
+      content: "S";
+      background: #83e2c3;
+      color: #123c38;
+      border-radius: 12px;
+      display: inline-block;
+      text-align: center;
+      width: 34px;
+      margin-right: 10px;
+    }
+    nav button {
+      background: #234651;
+    }
+    main {
+      width: 94%;
+      max-width: 1440px;
+    }
+    #board {
+      display: grid;
+      grid-template-columns: 207px minmax(0, 1fr);
+      column-gap: 3vw;
+    }
+    #board > * {
+      grid-column: 2;
+    }
+    #board #menu {
+      grid-column: 1;
+      grid-row: 1/8;
+      display: block;
+      border: 0;
+      align-self: start;
+      position: sticky;
+      top: 14px;
+    }
+    #menu small {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+      margin: 24px 12px 9px;
+      font-weight: 750;
+    }
+    #menu small:first-child {
+      margin-top: 8px;
+    }
+    #menu a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 3px 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+    }
+    #menu a:hover {
+      background: #d9ebe7;
+      color: #12594f;
+    }
+    #menu a.active {
+      background: #106959;
+      color: white;
+    }
+    #menu svg {
+      width: 19px;
+      height: 19px;
+      flex: none;
+    }
+    #priority {
+      background: linear-gradient(114deg, #113c47, #12665b);
+      color: white;
+      position: relative;
+      overflow: hidden;
+      padding: 26px 30px;
+      border: 0;
+    }
+    #priority b {
+      color: #95e9ce;
+    }
+    #focus {
+      font-size: 28px;
+      letter-spacing: -0.9px;
+      margin: 6px 0;
+    }
+    #tip {
+      color: #ddf6ec;
+      max-width: 65%;
+      font-size: 14px;
+    }
+    #priority svg {
+      position: absolute;
+      right: 3%;
+      bottom: 0;
+      height: 97%;
+      width: 30%;
+    }
+    article {
+      box-shadow: 0 4px 12px #22475705;
+    }
+    #cards article {
+      border-top: 4px solid #168977;
+    }
+    #cards article:nth-child(2) {
+      border-color: #5478d2;
+    }
+    #cards article:nth-child(2) i {
+      background: #5478d2;
+    }
+    #cards article:nth-child(3) {
+      border-color: #e69b43;
+    }
+    #cards h2 {
+      font-size: 16px;
+    }
+    #cards a {
+      display: block;
+      margin-top: 16px;
+      font-size: 13px;
+    }
+    .value {
+      letter-spacing: -1.5px;
+    }
+    #quick {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+    #quick a {
+      background: white;
+      border: 1px solid #dfe5ed;
+      padding: 20px;
+      border-radius: 15px;
+    }
+    #quick span {
+      display: block;
+      font-size: 13px;
+      color: #566782;
+      font-weight: 400;
+      margin-top: 5px;
+    }
+    .chart {
+      display: grid;
+      gap: 16px;
+      margin-top: 22px;
+    }
+    .chart .track {
+      height: 15px;
+      margin: 6px 0;
+    }
+    .chart strong {
+      font-size: 16px;
+    }
+    @media (max-width: 1080px) {
+      #board {
+        display: block;
+      }
+      #board #menu {
+        position: static;
+        display: flex;
+        gap: 4px;
+      }
+      #menu small {
+        display: none;
+      }
+      #menu a {
+        padding: 9px 12px;
+      }
+    }
+    @media (max-width: 650px) {
+      #quick {
+        grid-template-columns: 1fr;
+      }
+      #priority svg {
+        display: none;
+      }
+      #tip {
+        max-width: 100%;
+      }
+      #menu a {
+        font-size: 12px;
+        padding: 8px;
+        gap: 5px;
+      }
+      #menu svg {
+        width: 15px;
+      }
+      #priority {
+        padding: 18px;
+      }
+    }
+
+    .flowhead {
+      background: linear-gradient(112deg, #0d3341, #0e6a61);
+      border-radius: 18px;
+      padding: 24px;
+      color: white;
+      margin: 16px 0;
+    }
+    .flowhead h2 {
+      color: white;
+      font-size: 26px;
+      margin: 8px 0;
+    }
+    .flowhead small {
+      color: #aeefe2;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .flowsteps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0;
+    }
+    .flowsteps a {
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 14px;
+      background: #e3ebf2;
+      color: #334962;
+    }
+    .flowsteps a.current {
+      background: #116659;
+      color: white;
+    }
+    .flowactions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      align-items: center;
+    }
+    .flowactions .alt {
+      background: #ebeff5;
+      color: #28415a;
+    }
+    .flowitem {
+      padding: 16px 0;
+      border-bottom: 1px solid #dee7ed;
+    }
+    .flowitem p {
+      margin: 5px 0;
+      color: #52667b;
+    }
+    .flowitem b {
+      color: #08685f;
+    }
+    .flowitem:last-child {
+      border: 0;
+    }
+
+    /* Walkthrough and goal comparison */
+    details {
+      border-bottom: 1px solid #dee7ed;
+      padding: 15px 0;
+    }
+    details:last-child {
+      border: 0;
+    }
+    summary {
+      cursor: pointer;
+      font-size: 17px;
+      font-weight: 700;
+      color: #115c54;
+    }
+    details li {
+      margin: 9px 0;
+    }
+    details p {
+      color: #41526b;
+    }
+    #healthResult {
+      margin-top: 12px;
+    }
+    #breakdown .track {
+      margin: 5px 0 12px;
+    }
+    #breakdown .track i {
+      background: #3872bd;
+    }
+    #breakdown .track:first-of-type i {
+      background: #188675;
+    }
+    :focus-visible {
+      outline: 3px solid #db8b25;
+      outline-offset: 3px;
+    }
+    #incomeSummary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 12px;
+      margin: 18px 0 12px;
+    }
+    #incomeSummary[hidden] { display: none; }
+    #incomeSummary div { background: #edf6f5; border-radius: 10px; padding: 14px 16px; }
+    #incomeSummary small { color: #496073; font-weight: 600; }
+    #incomeSummary strong { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
+    #incomeSummary .loss { background: #fff4e5; color: #884517; }
+    #incomeBreakdown { margin: 8px 0 16px; }
+    #incomeBreakdown :is(td,th):nth-child(2) { text-align: left; }
+    #incomeReviewRows td:last-child { color: #884517; font-weight: 700; }
+  </style>
+  <header>
+    <nav>
+      <strong>CSP <span>Saathi</span></strong
+      ><small>Simulation · Synthetic data</small><button hidden id="lock">Lock dashboard</button>
+    </nav>
+  </header>
+  <main>
+    <p id="error" role="alert"></p>
+    <article id="gate">
+      <h1>Business overview</h1>
+      <p>Enter your local API key to view your business metrics.</p>
+      <form id="login" autocomplete="off">
+        <label for="key">API key</label
+        ><input id="key" type="password" required autocomplete="off" maxlength="100" /><button id="open">
+          Open dashboard
+        </button>
+      </form>
+      <p class="sub">The page keeps the key in memory until you lock or reload it.</p>
+    </article>
+    <section id="board" hidden>
+      <div id="menu" role="navigation" aria-label="Business pages"></div>
+      <p id="notice" role="status"></p>
+      <div id="picker" class="row" hidden>
+        <label style="margin: 0; width: auto" for="runs">Saved run</label
+        ><select id="runs">
+          <option value="">Select a run</option>
+        </select>
+        <span id="badge">No selection</span><button id="reload">Reload runs</button>
+      </div>
+      <div id="overview" class="page">
+        <div class="row">
+          <div>
+            <h1>Business overview</h1>
+            <p id="stamp" class="sub"></p>
+          </div>
+          <button id="refresh">Refresh data</button>
+        </div>
+        <aside id="priority">
+          <svg viewBox="0 0 260 155" aria-hidden="true">
+            <circle cx="135" cy="109" r="100" fill="#ffffff" opacity=".08" />
+            <path d="M7 147H254" stroke="#6eaba1" stroke-width="3" />
+            <path d="M46 146V64H210V146" fill="#f7eaca" />
+            <path d="M58 147V90H99V147M113 90H197V132H113Z" fill="#28586a" />
+            <path d="M119 95H191V126H119Z" fill="#8bdbd1" />
+            <path
+              d="M154 95V126M123 95L144 116M159 98L181 120"
+              stroke="white"
+              opacity=".55"
+              stroke-width="3"
+            />
+            <path d="M57 51V23H199V51Z" fill="#ffca74" />
+            <text x="128" y="43" font-size="17" text-anchor="middle" font-weight="800" fill="#163a42">
+              CSP SAATHI
+            </text>
+            <path
+              d="M46 51H210L221 72Q203 95 184 72Q166 95 147 72Q129 95 110 72Q92 95 73 72Q55 95 36 72Z"
+              fill="#ffb461"
+            />
+            <path
+              d="M81 51L73 72Q92 95 110 72L113 51M145 51L147 72Q166 95 184 72L176 51"
+              fill="#fff4d9"
+            />
+            <circle cx="90" cy="119" r="3" fill="#ffcb73" />
+            <path d="M225 132Q191 88 231 114Q253 73 245 119Q262 111 233 136" fill="#80daca" />
+            <path d="M216 129H245L241 147H221Z" fill="#ffa76a" /></svg
+          ><b>REVIEW PRIORITY</b>
+          <p id="focus"></p>
+          <p id="tip"></p>
+        </aside>
+        <div id="cards"></div>
+
+        <div id="quick">
+          <a href="#analytics"
+            >Compare goal gaps →<span>See why one business issue ranks above another.</span></a
+          ><a href="#assistant">Ask Saathi →<span>Explore your numbers in English or Hindi.</span></a>
+        </div>
+      </div>
+      <div id="income" class="page" hidden></div>
+      <div id="customers" class="page" hidden></div>
+      <div id="requests" class="page" hidden></div>
+      <div id="guide" class="page" hidden>
+        <p class="kicker">Walkthrough</p>
+        <h1>How Saathi works</h1>
+
+        <div class="flowhead">
+          <small>INTERVIEW WALKTHROUGH</small>
+          <h2>What should a CSP owner review first?</h2>
+          <div>
+            A Customer Service Point earns commission from services. Saathi compares income, active
+            customers and open requests to the owner's goals.
+          </div>
+        </div>
+        <article>
+          <details open>
+            <summary>01 · AI agent architecture</summary>
+            <ol>
+              <li>
+                <b>Diagnosis</b> reads business summaries and goals through MCP, the interface to business
+                tools.
+              </li>
+              <li><b>Planner</b> proposes review tasks for missed goals.</li>
+              <li>
+                <b>Policy agent</b> checks the plan and supporting documents. Missing evidence can block a
+                plan.
+              </li>
+              <li><b>Human reviewer</b> can pause, approve or reject.</li>
+              <li><b>Executor</b> simulates approved tasks. A repeat run can reuse saved results.</li>
+              <li><b>Evaluator</b> compares metrics with goals. Later observations help track change.</li>
+            </ol>
+            <p id="workflowNote"></p>
+            <a id="tourStart" href="#planDemo">Open AI Worker →</a>
+          </details>
+          <details>
+            <summary>02 · Knowledge base and policies</summary>
+            <p>
+              The knowledge base holds operating procedures. Retrieval finds relevant passages. The policy
+              check uses validated evidence before a plan goes to review.
+            </p>
+            <ul>
+              <li><b>Service requests</b> — review older pending requests first.</li>
+              <li>
+                <b>Customer consent</b> — a suggestion to review inactive customers gives no permission to
+                contact them.
+              </li>
+              <li><b>Human approval</b> — a recommendation alone cannot authorize execution.</li>
+            </ul>
+            <p>These are examples for the demo. This guide does not retrieve policy documents.</p>
+          </details>
+          <details>
+            <summary>03 · Performance analytics</summary>
+            <p>
+              Divide the gap by its target or limit to compare different units. For example, 45 pending
+              requests against a limit of 15 means 30 extra. The relative gap is 30 ÷ 15 = 200%.
+            </p>
+            <p>
+              Use Progress to compare saved observations. A simulation alone cannot prove that income
+              improved.
+            </p>
+            <a href="#analytics">Compare goal gaps →</a> · <a href="#memory">See progress →</a>
+          </details>
+          <details id="benchmarkPanel">
+            <summary>04 · AI benchmark</summary>
+            <p id="benchmarkStatus" role="status"></p>
+            <div id="benchmarkBody"></div>
+            <button type="button" id="reloadBenchmark">Reload saved results</button>
+            <br />
+            <a href="#assistant">Ask “What should I review first?” →</a>
+          </details>
+          <details>
+            <summary>05 · System health</summary>
+            <p>
+              Check whether the local API responds and PostgreSQL accepts a test query. MCP and the
+              optional local model are outside this check.
+            </p>
+            <button type="button" id="checkHealth">Check API and database</button>
+            <div id="healthResult" role="status">Not checked yet</div>
+          </details>
+        </article>
+      </div>
+      <div id="analytics" class="page" hidden>
+        <h1>Business analytics</h1>
+        <p class="lesson">
+          The largest gap relative to its target determines the review priority. Counts and rupees use
+          different units.
+        </p>
+        <article>
+          <h2>Relative gap</h2>
+          <p class="sub">Longer bars mean larger relative gaps. The largest gap fills the bar.</p>
+          <div id="breakdown"></div>
+        </article>
+        <article>
+          <h2>What counts?</h2>
+          <p class="lesson">
+            Income adds commission on completed services. Active customers used a completed service in the
+            30-day reference window. Pending requests were open on the reference date.
+          </p>
+        </article>
+        <a class="next" id="continue" href="#guide">Explore the walkthrough →</a>
+      </div>
+      <div class="page" hidden id="planDemo"></div>
+      <div class="page" hidden id="decisionDemo"></div>
+      <div class="page" hidden id="simulationDemo"></div>
+      <div class="page" hidden id="historyDemo"></div>
+      <div id="worker" class="page" hidden>
+        <p class="kicker">01 / Diagnose and plan</p>
+        <h1>AI Worker</h1>
+        <p class="lesson">
+          Start a new analysis or select a saved run above. The worker reads synthetic summaries through
+          MCP, proposes internal reviews and checks the required policy rules.
+        </p>
+        <article>
+          <div class="row">
+            <div>
+              <h2>Prepare a business plan</h2>
+              <p class="sub">Each click creates a separate run when action is needed.</p>
+            </div>
+            <button id="start">Create plan</button>
+          </div>
+        </article>
+        <article>
+          <h2>Proposed tasks</h2>
+          <div id="tasks"></div>
+          <a class="next" href="#review">Inspect evidence and decide →</a>
+        </article>
+      </div>
+      <div id="review" class="page" hidden>
+        <p class="kicker">02 / Verify and decide</p>
+        <h1>Human review</h1>
+        <p id="runinfo" class="lesson"></p>
+        <article>
+          <h2>Plan details</h2>
+          <div id="plan"></div>
+          <p class="lesson">
+            Approval records permission for this exact simulation only. Rejection closes this run. Leave
+            the page to pause.
+          </p>
+          <div class="row" style="margin-top: 16px">
+            <button id="deny">Reject plan</button><button id="approve">Approve simulation</button>
+          </div>
+          <a class="next" href="#execution">View execution →</a>
+        </article>
+        <article>
+          <h2 id="verified">Policy evidence</h2>
+          <div id="evidence"></div>
+        </article>
+      </div>
+      <div id="execution" class="page" hidden>
+        <p class="kicker">03 / Simulate</p>
+        <h1>Execution history</h1>
+        <p class="lesson">
+          Simulation records internal review tasks. No money moves, no messages are sent and the business
+          metrics stay unchanged.
+        </p>
+        <article>
+          <div class="row">
+            <h2>Saved results</h2>
+            <button id="simulate">Run simulation</button>
+          </div>
+          <div id="results"></div>
+        </article>
+        <article id="worklistPanel" hidden>
+          <p class="kicker">Saved at simulation time</p>
+          <h2>Pending requests to review</h2>
+          <p id="worklistNote" class="lesson" role="status"></p>
+          <div id="worklistTable" class="scroll" hidden>
+            <table aria-label="Prioritized pending requests">
+              <thead><tr>
+                <th scope="col">Priority</th>
+                <th scope="col">Request ID</th>
+                <th scope="col">Due date</th>
+              </tr></thead>
+              <tbody id="worklistRows"></tbody>
+            </table>
+          </div>
+        </article>
+        <article id="customerListPanel" hidden>
+          <p class="kicker">Saved at simulation time</p>
+          <h2>Inactive customers to review</h2>
+          <p id="customerListNote" class="lesson" role="status"></p>
+          <div id="customerListTable" class="scroll" hidden>
+            <table aria-label="Inactive customers saved for internal review">
+              <thead><tr>
+                <th scope="col">Priority</th>
+                <th scope="col">Customer ID</th>
+                <th scope="col">Last completed service</th>
+                <th scope="col">Days inactive</th>
+                <th scope="col">Review status</th>
+              </tr></thead>
+              <tbody id="customerListRows"></tbody>
+            </table>
+          </div>
+        </article>
+        <article id="incomeReview" hidden>
+          <p class="kicker">Saved at simulation time</p>
+          <h2>Service income analysis</h2>
+          <div id="incomeSummary" hidden></div>
+          <p id="incomeExplanation" class="lesson" role="status"></p>
+          <div id="incomeBreakdown" class="scroll" hidden>
+            <table aria-label="Services ranked by decline in commission">
+              <thead><tr>
+                <th scope="col">Priority</th><th scope="col">Service</th>
+                <th scope="col">Completed (P2 → P3)</th>
+                <th scope="col">P2 income</th><th scope="col">P3 income</th>
+                <th scope="col">Decline</th>
+              </tr></thead>
+              <tbody id="incomeReviewRows"></tbody>
+            </table>
+          </div>
+          <p class="lesson">This comparison uses commissions from completed services. The simulation did not change income.</p>
+        </article>
+        <div>
+          <a class="next" href="#audit">Inspect the audit log →</a>
+        </div>
+      </div>
+      <div id="audit" class="page" hidden>
+        <p class="kicker">04 / Check the outcome</p>
+        <h1>Audit log</h1>
+        <article>
+          <h2>Decision record</h2>
+          <div class="lesson" id="receipt"></div>
+        </article>
+        <article>
+          <h2>Execution attempts</h2>
+          <p class="lesson">
+            REUSED means the executor found a matching saved result and avoided a duplicate.
+          </p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Attempt</th>
+                  <th>Task</th>
+                  <th>Outcome</th>
+                  <th>Retry</th>
+                  <th>Reason</th>
+                </tr>
+              </thead>
+              <tbody id="events"></tbody>
+            </table>
+          </div>
+          <p id="auditnote"></p>
+        </article>
+      </div>
+      <div id="memory" class="page" hidden>
+        <h1>Memory and progress</h1>
+        <article id="impactPanel" hidden>
+          <p class="kicker">30-day simulation · Synthetic data</p>
+          <h2>What changes with assistance?</h2>
+          <p id="impactStatus" role="status" class="lesson"></p>
+          <div id="impactBody"></div>
+        </article>
+        <p class="lesson">
+          These are independent observations from the progress module. A change alone does not establish
+          business impact.
+        </p>
+        <article>
+          <div class="row">
+            <h2>Saved progress</h2>
+            <select id="scenario" aria-label="Progress scenario">
+              <option value="experiment">Experiment</option>
+              <option value="control">Control</option>
+            </select>
+          </div>
+          <p class="sub">Latest 10 observations · Newest first</p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Reading</th>
+                  <th>Income</th>
+                  <th>Active</th>
+                  <th>Pending</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <p id="note" role="status"></p>
+        </article>
+      </div>
+      <div id="assistant" class="page" hidden>
+        <h1>AI assistant</h1>
+        <p class="lesson">
+          Try “What should I review first?” or “How much did we earn?” Python ranks goals. Optional Qwen
+          classifies the question.
+        </p>
+        <article>
+          <h2>Ask Saathi</h2>
+          <p class="sub">Use generic questions about your business metrics.</p>
+          <form id="chat">
+            <input
+              id="question"
+              required
+              maxlength="240"
+              aria-label="Business question"
+              placeholder="What should I review first?"
+            />
+            <div class="row">
+              <select id="lang" aria-label="Answer language">
+                <option value="en">English</option>
+                <option value="hi">Hindi</option>
+              </select>
+              <label><input type="checkbox" id="local" />Local Qwen</label><button id="ask">Ask</button>
+            </div>
+          </form>
+          <p id="answer" role="status"></p>
+          <small id="mode"></small>
+        </article>
+      </div>
+      <footer>Synthetic data only · Local simulation · Refreshing metrics never approves a plan.</footer>
+    </section>
+  </main>
+  <script>
+    "use strict";
+    const el = (id) => document.getElementById(id);
+    const labels = {
+      monthly_income: "Monthly income",
+      active_customers: "Active customers",
+      unresolved_requests: "Pending requests",
+    };
+    const tips = {
+      monthly_income: "Review commission by service.",
+      active_customers: "Review inactive customer counts.",
+      unresolved_requests: "Review the oldest requests first.",
+    };
+    const names = Object.keys(labels);
+    const fmt = (k, v) =>
+      (k === names[0] ? "₹" : "") + Number(v).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+    let secret = "";
+    function node(tag, text, cls = "") {
+      const n = document.createElement(tag);
+      n.textContent = text;
+      n.className = cls;
+      return n;
+    }
+    async function api(path, data) {
+      const res = await fetch(path, {
+        method: data ? "POST" : "GET",
+        headers: { "X-API-Key": secret, "Content-Type": "application/json" },
+        body: data ? JSON.stringify(data) : undefined,
+        signal: AbortSignal.timeout(120000),
+        redirect: "error",
+      });
+      if (!res.ok && (path.startsWith("/runs") || path === "/benchmark") && [409, 503, 404].includes(res.status)) {
+        const err = await res.json();
+        throw Error(err.detail);
+      }
+      if (!res.ok)
+        throw Error(
+          {
+            401: "Check your API key and try again.",
+            422: "Check your question or selected options.",
+            503: "Service unavailable. Check the server key and PostgreSQL.",
+          }[res.status] || "Request failed. Check the local server.",
+        );
+      return res.json();
+    }
+    // Compare every gap on the same scale.
+    function render(d) {
+      const gapPercent = (k) => {
+        const m = d.metrics[k];
+        return Number(m.target) > 0 ? (100 * Number(m.gap)) / Number(m.target) : null;
+      };
+      const largest = Math.max(0, ...names.map(gapPercent)) || 1;
+      if (!studio) preparePreview(d);
+      el("cards").replaceChildren();
+      el("breakdown").replaceChildren();
+      for (const k of names) {
+        const m = d.metrics[k],
+          cap = k === names[2],
+          a = node("article", "");
+        const track = node("div", "", "track"),
+          bar = node("i", "");
+        const ratio = Number(m.current) / Number(m.target);
+        bar.style.width = 100 * Math.min(1, ratio) + "%";
+        if (cap && ratio > 1) {
+          bar.style.width = 100 / ratio + "%";
+          const extra = node("i", "", "over");
+          extra.style.flex = "1";
+          track.append(bar, extra);
+        } else track.append(bar);
+        const block = node("div", "", "line row");
+        const copy = node("div", "");
+        copy.append(
+          node("h2", labels[k]),
+          node("p", fmt(k, m.gap) + " gap ÷ " + fmt(k, m.target) + (cap ? " limit" : " target"), "sub"),
+        );
+        const pct = gapPercent(k);
+        block.append(copy, node("span", pct === null ? "N/A" : pct.toFixed(2) + "%", "number"));
+        const scale = node("div", "", "track"),
+          fill = node("i", "");
+        fill.style.width = (100 * (pct ?? 0)) / largest + "%";
+        scale.append(fill);
+        el("breakdown").append(block, scale);
+        const status = m.met ? "Goal met" : fmt(k, m.gap) + (cap ? " above limit" : " below target");
+        a.append(
+          node("h2", labels[k]),
+          node("div", fmt(k, m.current), "value"),
+          node("small", (cap ? "Maximum " : "Target ") + fmt(k, m.target)),
+          track,
+          node("p", status, m.met ? "" : "warn"),
+        );
+        const page = ["income", "customers", "requests"][names.indexOf(k)];
+        const more = node("a", "View details →");
+        more.href = "#" + page;
+        a.append(more);
+        el("cards").append(a);
+      }
+      el("focus").textContent = labels[d.focus] || "All goals met";
+      el("tip").textContent = d.focus
+        ? tips[d.focus] + " This metric has the largest relative gap."
+        : "Keep monitoring the next observation.";
+      el("stamp").textContent =
+        d.targets_met + " of 3 goals met · Refreshed " + new Date().toLocaleTimeString();
+    }
+    async function progress() {
+      const s = el("scenario");
+      s.disabled = true;
+      el("rows").replaceChildren();
+      el("note").textContent = "Loading…";
+      try {
+        const d = await api("/progress?scenario=" + s.value);
+        for (const r of d.observations) {
+          const tr = node("tr", "");
+          tr.append(node("td", "#" + r.observation));
+          for (const k of names) tr.append(node("td", fmt(k, r.metrics[k].current)));
+          el("rows").append(tr);
+        }
+        el("note").textContent = d.observations.length ? "" : "No saved readings for this scenario.";
+      } catch (e) {
+        el("note").textContent = e.message;
+      } finally {
+        s.disabled = false;
+      }
+    }
+    async function refresh() {
+      el("error").textContent = "";
+      el("open").disabled = el("refresh").disabled = true;
+      try {
+        render(await api("/dashboard"));
+        el("gate").hidden = true;
+        el("board").hidden = el("lock").hidden = false;
+        el("answer").textContent = el("mode").textContent = "";
+        await progress();
+        navigate();
+      } catch (e) {
+        el("error").textContent = e.message;
+        el("board").hidden = el("lock").hidden = true;
+        el("gate").hidden = false;
+        secret = "";
+      } finally {
+        el("open").disabled = el("refresh").disabled = false;
+      }
+    }
+    el("login").onsubmit = (e) => {
+      e.preventDefault();
+      secret = el("key").value.trim();
+      el("key").value = "";
+      refresh();
+    };
+    el("lock").onclick = () => {
+      secret = "";
+      location.reload();
+    };
+    el("refresh").onclick = refresh;
+    el("scenario").onchange = progress;
+    el("chat").onsubmit = async (e) => {
+      e.preventDefault();
+      el("ask").disabled = true;
+      el("mode").textContent = "";
+      el("answer").textContent = "Checking metrics…";
+      try {
+        const d = await api("/assistant", {
+          question: el("question").value.trim(),
+          lang: el("lang").value,
+          local: el("local").checked,
+        });
+        el("answer").textContent = d.text;
+        el("mode").textContent =
+          {
+            RULES: "Python rules",
+            INTENT_MATCH: "Qwen and rules agree",
+            MODEL_SUGGESTED: "Topic suggested by Qwen",
+            RULES_FALLBACK: "Rules fallback",
+          }[d.mode] || d.mode;
+      } catch (e) {
+        el("answer").textContent = e.message;
+      } finally {
+        el("ask").disabled = false;
+      }
+    };
+    const pages = {
+      overview: "Overview",
+      analytics: "Goal gaps",
+      income: "Income",
+      customers: "Customers",
+      requests: "Requests",
+    };
+    for (const panel of document.querySelectorAll(".page")) panel.hidden = true;
+    const studio = location.pathname === "/studio";
+    if (studio) {
+      Object.assign(pages, {
+        worker: "AI Worker",
+        review: "Human review",
+        execution: "Execution",
+        audit: "Audit log",
+      });
+      el("continue").href = "#worker";
+      el("continue").textContent = "Build a plan →";
+    }
+    el("tourStart").href = studio ? "#worker" : "#planDemo";
+    el("workflowNote").textContent = studio
+      ? "Studio uses the workflow API for synthetic runs."
+      : "The workflow here is a browser preview. It illustrates decisions without calling the execution backend.";
+    // Read the latest saved comparison only when the user opens this section.
+    async function loadBenchmark() {
+      const status = el("benchmarkStatus");
+      const box = el("benchmarkBody");
+      const button = el("reloadBenchmark");
+      if (button.disabled) return;
+      button.disabled = true;
+      box.replaceChildren();
+      status.textContent = "Loading saved results…";
+      try {
+        const report = await api("/benchmark");
+        const incomplete = report.methods.some((m) => !m.complete);
+        const state = incomplete ? "Incomplete run" :
+          report.methods.length === 1 ? "Rules only" : "Complete comparison";
+        status.textContent = state + " · " + report.cases + " planned questions · Saved results";
+        const scroll = node("div", "", "scroll");
+        const table = node("table", "");
+        const header = table.createTHead().insertRow();
+        for (const label of ["Method", "Correct / tried", "Accuracy", "Median latency", "Errors"]) {
+          header.append(node("th", label));
+        }
+        const body = table.createTBody();
+        for (const m of report.methods) {
+          const row = body.insertRow();
+          const latency = m.median_ms === null ? "Unavailable" : m.median_ms + " ms";
+          for (const value of [m.label, m.correct + "/" + m.attempted, m.accuracy + "%", latency, m.errors]) {
+            row.append(node("td", String(value)));
+          }
+        }
+        scroll.append(table);
+        box.append(scroll, node("p", report.scope + " Median latency excludes failed calls."));
+        if (incomplete) box.append(node("p", "Accuracy covers attempted questions only. Rerun before comparing.", "warn"));
+        for (const item of ["cost", "privacy", "routing"]) {
+          const line = node("p", "");
+          line.append(node("b", item[0].toUpperCase() + item.slice(1) + " · "), report[item]);
+          box.append(line);
+        }
+      } catch (error) {
+        status.textContent = error.message;
+      } finally {
+        button.disabled = false;
+      }
+    }
+    el("benchmarkPanel").ontoggle = () => {
+      if (el("benchmarkPanel").open) loadBenchmark();
+    };
+    el("reloadBenchmark").onclick = loadBenchmark;
+
+    // Run health checks only when requested.
+    el("checkHealth").onclick = async () => {
+      const button = el("checkHealth"),
+        result = el("healthResult");
+      button.disabled = true;
+      result.textContent = "Checking…";
+      async function check(path) {
+        try {
+          const response = await fetch(path, {
+            signal: AbortSignal.timeout(5000),
+            cache: "no-store",
+            redirect: "error",
+          });
+          if (!response.ok) return "HTTP " + response.status;
+          const data = await response.json();
+          if (path === "/health" && data.status === "ok") return "Online";
+          if (path === "/ready" && data.database === "connected") return "Connected";
+          return "Unconfirmed";
+        } catch {
+          return "Check failed";
+        }
+      }
+      const [apiStatus, dbStatus] = await Promise.all([check("/health"), check("/ready")]);
+      result.textContent =
+        "API · " + apiStatus + " | PostgreSQL · " + dbStatus + " | " + new Date().toLocaleTimeString();
+      button.disabled = false;
+    };
+    // Browser-only workflow demo.
+    const demoTitles = {
+      planDemo: "AI Worker",
+      decisionDemo: "Human review",
+      simulationDemo: "Execution",
+      historyDemo: "Audit log",
+    };
+    if (!studio) {
+      Object.assign(pages, demoTitles);
+      el("continue").href = "#planDemo";
+      el("continue").textContent = "Explore AI Worker →";
+    }
+    Object.assign(pages, { memory: "Progress", assistant: "Ask Saathi", guide: "Walkthrough" });
+    const icons = {
+      overview: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
+      analytics: "M3 20h18M6 16V9M12 16V3M18 16v-5",
+      income: "M5 4h14M5 9h14M6 4h4a5 5 0 0 1 0 10H6l9 7",
+      customers: "M12 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M2 21v-2a6 5 0 0 1 12 0v2M16 5q7 3 0 7M17 15q5 1 5 6",
+      requests: "M4 3h16v18H4zM8 8h8M8 12h8M8 16h4",
+      memory: "M3 10a9 9 0 1 1 2 8M3 4v6h6M12 7v6l4 2",
+      assistant: "M3 4h18v13H9l-6 4zM7 9h10M7 13h5",
+      guide: "M12 21V5Q8 2 2 4v15q6-2 10 2 4-4 10-2V4q-6-2-10 1",
+      worker: "M3 6h18v14H3zM12 2v4M8 11v2M16 11v2",
+      review: "M4 11l6 6L21 5",
+      execution: "M6 3l15 9-15 9z",
+      audit: "M5 3h14v18H5zM9 9h6M9 13h6",
+    };
+    Object.keys(demoTitles).forEach(
+      (key, i) => (icons[key] = icons[["worker", "review", "execution", "audit"][i]]),
+    );
+    let snapshot = "",
+      preview = [],
+      events = [],
+      stage = "Ready";
+    function preparePreview(d) {
+      const signature = JSON.stringify([d.focus, d.metrics]);
+      if (signature === snapshot) return;
+      snapshot = signature;
+      preview = names
+        .filter((k) => !d.metrics[k].met)
+        .map((k) => {
+          const m = d.metrics[k];
+          return {
+            k,
+            reason:
+              fmt(k, m.current) +
+              (k === names[2] ? " · limit " : " · target ") +
+              fmt(k, m.target) +
+              " · gap " +
+              fmt(k, m.gap),
+            ratio: Number(m.gap) / Number(m.target),
+          };
+        })
+        .sort((a, b) => b.ratio - a.ratio);
+      stage = "Ready";
+      events = [];
+    }
+    function drawDemo(id) {
+      const box = el(id),
+        tabs = Object.keys(demoTitles),
+        idx = tabs.indexOf(id);
+      const links = node("div", "", "flowsteps");
+      tabs.forEach((key, i) => {
+        const a = node("a", i + 1 + "  " + demoTitles[key], i === idx ? "current" : "");
+        a.href = "#" + key;
+        links.append(a);
+      });
+      const head = node("div", "", "flowhead"),
+        panel = node("article", ""),
+        actions = node("div", "", "flowactions");
+      box.replaceChildren(
+        node("p", "Workflow preview · Browser only", "kicker"),
+        node("h1", demoTitles[id]),
+        links,
+        head,
+        panel,
+        actions,
+        node(
+          "p",
+          "Uses the current dashboard snapshot. Decisions and events stay in this tab and reset on reload or changed metrics. No backend actions.",
+          "lesson",
+        ),
+      );
+      function banner(title, desc) {
+        head.append(node("small", stage.toUpperCase()), node("h2", title), node("div", desc));
+      }
+      function row(title, desc) {
+        const r = node("div", "", "flowitem");
+        r.append(node("b", title), node("p", desc));
+        panel.append(r);
+      }
+      function go(label, to, next = "", event = "", alt = false) {
+        const b = node("button", label, alt ? "alt" : "");
+        b.onclick = () => {
+          if (next) {
+            stage = next;
+            events.push([new Date().toLocaleTimeString(), event]);
+          }
+          if (id === to) drawDemo(id);
+          else location.hash = to;
+        };
+        actions.append(b);
+      }
+      const plan = () =>
+        preview.forEach(({ k, reason }, i) => row(i + 1 + ". " + labels[k] + " · " + reason, tips[k]));
+      if (idx === 0) {
+        banner(
+          preview.length ? labels[preview[0].k] + " first" : "All goals met",
+          "This preview ranks missed goals by gap divided by target or limit.",
+        );
+        if (preview.length) plan();
+        else row("No action needed", "Check progress after the next observation.");
+        if (stage === "Ready" && preview.length)
+          go("Send for demo review →", tabs[1], "Pending", "Draft sent for review");
+        else if (stage !== "Ready") go("View decision →", tabs[1]);
+        go("Compare gaps", "analytics", "", "", true);
+      } else if (idx === 1) {
+        banner(
+          "Review the proposal",
+          stage === "Pending"
+            ? "Check each recommendation before deciding."
+            : "Current decision status is shown above.",
+        );
+        if (stage === "Ready") {
+          row("No proposal submitted", "Start on the AI Worker page.");
+          go("Open AI Worker", tabs[0]);
+        } else {
+          plan();
+          if (stage === "Pending") {
+            go("Approve demo plan", tabs[2], "Approved", "Reviewer approved the draft");
+            go("Reject", tabs[1], "Rejected", "Reviewer rejected the draft", true);
+          } else
+            go(
+              stage === "Rejected" ? "See audit log" : "View execution",
+              stage === "Rejected" ? tabs[3] : tabs[2],
+            );
+        }
+      } else if (idx === 2) {
+        const done = stage === "Simulated",
+          allowed = stage === "Approved";
+        banner(
+          done ? "Simulation complete" : allowed ? "Ready to simulate" : "Execution blocked",
+          "No customers are contacted and business records stay unchanged.",
+        );
+        if (done) {
+          preview.forEach(({ k }) => row(labels[k] + " · Simulated", tips[k]));
+          go("View audit log →", tabs[3]);
+        } else if (allowed) {
+          plan();
+          go("Run demo simulation", id, "Simulated", "Simulated " + preview.length + " review tasks");
+        } else {
+          row("Approval required", "Only an approved draft can advance.");
+          go("View review status", tabs[1]);
+        }
+      } else {
+        banner("Session history", "This timeline shows your demo clicks in chronological order.");
+        if (!events.length) row("No events yet", "Send a proposal for review to start the timeline.");
+        events.forEach(([time, msg], i) => row(i + 1 + " · " + time, msg));
+        go("Open AI Worker", tabs[0]);
+        if (events.length) {
+          const reset = node("button", "Reset preview", "alt");
+          reset.onclick = () => {
+            stage = "Ready";
+            events = [];
+            location.hash = tabs[0];
+          };
+          actions.append(reset);
+        }
+      }
+    }
+    const detailPages = {
+      income: ["Income trend", "Commission from completed services · Three synthetic 30-day periods"],
+      customers: [
+        "Customer activity",
+        "One or more completed services in the 30-day reference window makes a customer active.",
+        "total_customers",
+        "Total customers",
+        "active_customers",
+        "Active customers",
+        "inactive_customers",
+        "Inactive customers",
+      ],
+      requests: [
+        "Service requests",
+        "Overdue requests are a subset of pending requests. Do not add them to the pending total.",
+        "total_requests",
+        "All requests",
+        "resolved_requests",
+        "Resolved",
+        "unresolved_requests",
+        "Pending",
+        "overdue_requests",
+        "Overdue",
+      ],
+    };
+    // Business calculations come from PostgreSQL via the income-growth endpoint.
+    function renderIncome(chart, report) {
+      const money = value => fmt("monthly_income", value);
+      const max = Math.max(1, ...report.history.map(row => Number(row.income)));
+      chart.replaceChildren(node("h2", "Income by period"));
+      for (const row of report.history) {
+        const block = node("div", "");
+        const line = node("div", "", "row");
+        line.append(node("b", row.period), node("strong", money(row.income)));
+        const track = node("div", "", "track");
+        const bar = node("i", "");
+        bar.style.width = (100 * Number(row.income) / max) + "%";
+        track.append(bar);
+        block.append(line, track);
+        if (row.change_inr !== null) {
+          const change = Number(row.change_inr);
+          const direction = change < 0 ? "Down " : change > 0 ? "Up " : "Unchanged · ";
+          const pct = row.change_pct === null ? "zero baseline" : Math.abs(Number(row.change_pct)) + "%";
+          block.append(node("small", direction + money(Math.abs(change)) + " (" + pct + ") vs previous period"));
+        }
+        chart.append(block);
+      }
+      const goal = node("div", "", "flowhead");
+      goal.append(node("small", "GOAL · " + report.goal_start + " to " + report.goal_end));
+      goal.append(node("h2", money(report.target) + " target"));
+      const growth = report.growth_needed_pct === null ? "percentage unavailable from zero" :
+        Number(report.growth_needed_pct) + "% growth needed";
+      goal.append(node("div", Number(report.gap) === 0 ? "P3 already reaches this target." :
+        money(report.gap) + " above P3 · " + growth));
+      chart.append(goal, node("p", "The goal is a target. Simulated reviews do not change recorded income.", "lesson"));
+    }
+
+    async function details(id) {
+      const box = el(id),
+        [title, desc, ...fields] = detailPages[id],
+        chart = node("article", "", "chart");
+      box.replaceChildren(
+        node("p", "Business analysis", "kicker"),
+        node("h1", title),
+        node("p", desc, "lesson"),
+        chart,
+      );
+      chart.textContent = "Loading data…";
+      try {
+        if (id === "income") {
+          renderIncome(chart, await api("/income-growth"));
+        } else {
+          const data = await api("/" + id);
+          const max = Math.max(1, ...fields.filter((_, i) => i % 2 === 0).map((k) => Number(data[k])));
+          chart.replaceChildren();
+          for (let i = 0; i < fields.length; i += 2) {
+            const n = Number(data[fields[i]]),
+              block = node("div", ""),
+              line = node("div", "", "row");
+            line.append(
+              node("b", fields[i + 1]),
+              node("strong", fmt(id === "income" ? names[0] : names[1], n)),
+            );
+            const bar = node("i", "");
+            bar.style.width = (100 * n) / max + "%";
+            if (i >= 4) bar.style.background = "#cf7a27";
+            const track = node("div", "", "track");
+            track.append(bar);
+            block.append(line, track);
+            chart.append(block);
+          }
+        }
+        const detail = node("article", "");
+        detail.append(
+          node("h2", "What to review"),
+          node("p", tips[names[Object.keys(detailPages).indexOf(id)]], "lesson"),
+        );
+        const link = node("a", "Check target gaps →", "next");
+        link.href = "#analytics";
+        detail.append(link);
+        if (chart.parentNode === box) box.append(detail);
+      } catch (e) {
+        chart.textContent = e.message;
+      }
+    }
+    const controls = ["worker", "review", "execution", "audit"];
+    if (studio) controls.push("memory");
+
+    // Ignore old responses if the user switches saved runs or tabs.
+    let impactRequest = 0;
+    async function refreshImpact() {
+      const request = ++impactRequest;
+      const panel = el("impactPanel");
+      panel.hidden = !studio || el("memory").hidden;
+      const body = el("impactBody"), status = el("impactStatus");
+      body.replaceChildren();
+      if (panel.hidden) return;
+      if (!active || active.status !== "SIMULATED") {
+        status.textContent = "Select a saved run with SIMULATED status to view this comparison.";
+        return;
+      }
+      const id = active.run_id;
+      status.textContent = "Checking approval and audit records…";
+      try {
+        const data = await api("/runs/" + id + "/impact");
+        if (request !== impactRequest) return;
+        if (data.run_id !== id) throw Error("Run mismatch. Reload saved runs.");
+        const delta = Number(data.difference_inr);
+        const header = node("div", "", "flowhead");
+        header.append(node("small", "ASSISTED VS CONTROL · SEED " + data.seed),
+          node("h2", (delta < 0 ? "−" : delta > 0 ? "+" : "") + fmt(names[0], Math.abs(delta)) + " simulated income difference"),
+          node("div", data.targets_met + " of " + names.length + " goals met · Next focus: " + (labels[data.next_focus] || "Monitor goals")));
+        const scroll = node("div", "", "scroll"), table = node("table", "");
+        const row = table.createTHead().insertRow();
+        for (const label of ["Metric", "Control", "Assisted", "Goal", "Assisted result"]) row.append(node("th", label));
+        const rows = table.createTBody();
+        for (const k of names) {
+          const tr = rows.insertRow(), m = data.assisted[k];
+          const target = (k === "unresolved_requests" ? "≤ " : "≥ ") + fmt(k, m.target);
+          for (const value of [labels[k], fmt(k, data.control[k].current), fmt(k, m.current), target,
+            m.met ? "Met" : "Gap " + fmt(k, m.gap)]) tr.append(node("td", value));
+        }
+        scroll.append(table);
+        status.textContent = "Run " + id.slice(0, 8) + " · Both scenarios use the same starting data. Assisted applies assumed effects for the verified review tasks.";
+        body.append(header, scroll, node("p", data.interpretation, "lesson"));
+      } catch (err) {
+        if (request === impactRequest) status.textContent = err.message;
+      }
+    }
+    const tasks = {
+      REVIEW_BACKLOG: "Review pending requests",
+      REVIEW_REACTIVATION: "Review inactive customers",
+      REVIEW_SERVICE_INCOME: "Review service income",
+    };
+    let active = null,
+      busy = false,
+      loaded = false;
+    for (const [id, title] of Object.entries(pages)) {
+      const group = { overview: "Business", worker: "Workflow", planDemo: "Workflow", memory: "Explore" }[
+        id
+      ];
+      if (group) el("menu").append(node("small", group));
+      const link = node("a", title);
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      for (const [key, val] of Object.entries({
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        "stroke-width": "1.8",
+        "stroke-linejoin": "round",
+        "stroke-linecap": "round",
+        "aria-hidden": "true",
+      }))
+        svg.setAttribute(key, val);
+      const path = document.createElementNS(svg.namespaceURI, "path");
+      path.setAttribute("d", icons[id]);
+      svg.append(path);
+      link.prepend(svg);
+      link.href = "#" + id;
+      el("menu").append(link);
+    }
+    // Show one page based on the URL hash.
+    function navigate() {
+      if (el("board").hidden) return;
+      const id = Object.hasOwn(pages, location.hash.slice(1)) ? location.hash.slice(1) : "overview";
+      for (const page of Object.keys(pages)) el(page).hidden = id !== page;
+      for (const link of el("menu").querySelectorAll("a")) {
+        const selected = link.hash === "#" + id;
+        link.classList.toggle("active", selected);
+        if (selected) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      }
+      if (!studio && Object.hasOwn(demoTitles, id)) drawDemo(id);
+      if (Object.hasOwn(detailPages, id)) details(id);
+      refreshImpact();
+      el("picker").hidden = !controls.includes(id);
+      if (controls.includes(id) && !loaded && !busy) job("Loading saved runs…", () => list());
+      if (!busy) el("notice").textContent = "";
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener("hashchange", navigate);
+    // Optional studio only. The dashboard preview does not call these handlers.
+    function buttons() {
+      const status = active?.status;
+      el("approve").disabled = el("deny").disabled = busy || status !== "PENDING";
+      el("simulate").disabled = busy || !["APPROVED", "SIMULATED"].includes(status);
+      el("simulate").textContent = status === "SIMULATED" ? "Replay safely" : "Run simulation";
+      el("runs").disabled = el("start").disabled = el("reload").disabled = busy;
+    }
+    function showWorklist(run) {
+      const panel = el("worklistPanel"), rows = el("worklistRows");
+      const note = el("worklistNote"), table = el("worklistTable");
+      rows.replaceChildren();
+      note.textContent = "";
+      table.hidden = true;
+      panel.hidden = true;
+      if (run?.status !== "SIMULATED" || run.decision !== "APPROVE" ||
+          !run.results?.some(item => item.task === "REVIEW_BACKLOG")) return;
+      panel.hidden = false;
+      if (!Array.isArray(run.worklist)) {
+        note.textContent = "No worklist was saved for this run. Replay keeps the original results.";
+        return;
+      }
+      if (!run.worklist.length) {
+        note.textContent = "No pending requests were eligible when this simulation ran.";
+        return;
+      }
+      note.textContent = "Review the earliest due requests first. This saved list includes up to five requests. No request status was changed.";
+      for (const item of run.worklist) {
+        const row = rows.insertRow();
+        const date = new Date(item.due_date + "T00:00:00Z");
+        const due = date.toLocaleDateString("en-GB", {
+          day: "numeric", month: "short", year: "numeric", timeZone: "UTC"
+        });
+        for (const value of [item.priority, item.request_id, due])
+          row.append(node("td", String(value)));
+      }
+      table.hidden = false;
+    }
+    function showCustomerList(run) {
+      const panel = el("customerListPanel"), rows = el("customerListRows");
+      const note = el("customerListNote"), table = el("customerListTable");
+      rows.replaceChildren();
+      note.textContent = "";
+      table.hidden = true;
+      panel.hidden = true;
+      if (run?.status !== "SIMULATED" || run.decision !== "APPROVE" ||
+          !run.results?.some(item => item.task === "REVIEW_REACTIVATION" && item.status === "SIMULATED")) return;
+      panel.hidden = false;
+      if (!Array.isArray(run.customer_worklist)) {
+        note.textContent = "No customer list was saved for this run. Select a newer simulation.";
+        return;
+      }
+      if (!run.customer_worklist.length) {
+        note.textContent = "No inactive customers qualified for review when this simulation ran.";
+        return;
+      }
+      note.textContent = "Customers who went longest without a completed service appear first. This list reflects consent at simulation time. No messages were sent.";
+      for (const item of run.customer_worklist) {
+        const row = rows.insertRow();
+        const date = new Date(item.last_service_date + "T00:00:00Z");
+        const last = date.toLocaleDateString("en-GB", {
+          day: "numeric", month: "short", year: "numeric", timeZone: "UTC"
+        });
+        const status = item.review_status === "REQUIRES_POLICY_REVIEW"
+          ? "Policy review required" : "Check policy status";
+        for (const value of [item.priority, item.customer_id, last, item.inactive_days, status])
+          row.append(node("td", String(value)));
+      }
+      table.hidden = false;
+    }
+    function showIncomeReview(run) {
+      const panel = el("incomeReview"), summary = el("incomeSummary");
+      const note = el("incomeExplanation"), table = el("incomeBreakdown");
+      const rows = el("incomeReviewRows");
+      panel.hidden = summary.hidden = table.hidden = true;
+      rows.replaceChildren();
+      summary.replaceChildren();
+      note.textContent = "";
+      if (run?.status !== "SIMULATED" || run.decision !== "APPROVE" ||
+          !run.results?.some(r => r.task === "REVIEW_SERVICE_INCOME" && r.status === "SIMULATED")) return;
+      panel.hidden = false;
+      const report = run.service_income_review;
+      if (!report) {
+        note.textContent = "No income report was saved for this run. Select a newer simulation.";
+        return;
+      }
+      const numeric = v => (typeof v === "number" || (typeof v === "string" && v.trim() !== "")) &&
+        Number.isFinite(Number(v));
+      if (!Array.isArray(report.items) || ![report.P2, report.P3, report.net_change].every(numeric) ||
+          !report.items.every(r => r && typeof r.service_name === "string" &&
+            [r.priority, r.P2, r.P3, r.decline, r.P2_completed, r.P3_completed].every(numeric))) {
+        note.textContent = "The saved report is incomplete. Check the run details.";
+        return;
+      }
+      const money = v => fmt("monthly_income", v);
+      const change = Number(report.net_change);
+      const signed = (change < 0 ? "−" : change > 0 ? "+" : "") + money(Math.abs(change));
+      for (const [label, value] of [["Previous income (P2)", money(report.P2)],
+                                    ["Current income (P3)", money(report.P3)], ["Net change", signed]]) {
+        const card = node("div", "", label === "Net change" && change < 0 ? "loss" : "");
+        card.append(node("small", label), node("strong", value));
+        summary.append(card);
+      }
+      summary.hidden = false;
+      if (!report.items.length) {
+        note.textContent = "No service recorded a decline from P2 to P3.";
+        return;
+      }
+      const first = report.items[0];
+      note.textContent = "Largest decline: " + first.service_name + " (" + money(first.decline) +
+        "). Only services with lower income appear below.";
+      for (const item of report.items) {
+        const row = rows.insertRow();
+        for (const value of [item.priority, item.service_name,
+            item.P2_completed + " → " + item.P3_completed, money(item.P2), money(item.P3), money(item.decline)])
+          row.append(node("td", String(value)));
+      }
+      table.hidden = false;
+    }
+    function show(d) {
+      showWorklist(d);
+      showCustomerList(d);
+      showIncomeReview(d);
+      active = d;
+      refreshImpact();
+      buttons();
+      el("badge").textContent = d?.status || "No selection";
+      el("runinfo").textContent = d
+        ? "Run " + d.run_id
+        : "Select a saved plan or create one in AI Worker.";
+      el("receipt").textContent = d
+        ? "Run " +
+          d.run_id +
+          " · " +
+          (d.decision || "Pending") +
+          (d.decided ? " · " + new Date(d.decided).toLocaleString() + " · Decision " + d.decision_id : "")
+        : "Select a saved run.";
+      for (const id of ["plan", "tasks", "results"]) {
+        const box = el(id);
+        box.replaceChildren();
+        const rows = (id === "results" ? d?.results : d?.actions) || [];
+        if (!rows.length)
+          box.textContent =
+            d?.status === "BLOCKED"
+              ? "Evidence check failed. Create a fresh plan."
+              : id === "results"
+                ? "No simulation results recorded."
+                : "No proposed tasks to display.";
+        for (const item of rows) {
+          const line = node("div", "", "line row");
+          line.append(
+            node("b", tasks[item.task] || item.task),
+            node(
+              "span",
+              "Gap " +
+                fmt(item.unit === "INR" ? names[0] : names[1], item.gap) +
+                (item.overdue_first ? " · Overdue first" : "") +
+                " · " +
+                item.status,
+              "sub",
+            ),
+          );
+          box.append(line);
+        }
+      }
+      el("evidence").replaceChildren();
+      const groups = new Map();
+      for (const e of d?.evidence || []) {
+        if (!groups.has(e.title)) {
+          const group = node("details", "");
+          group.append(node("summary", e.title));
+          groups.set(e.title, group);
+          el("evidence").append(group);
+        }
+        groups.get(e.title).append(node("p", e.id + " · " + e.source, "sub"), node("p", e.text));
+      }
+      el("verified").textContent =
+        "Policy evidence · " + groups.size + " policies · " + (d?.evidence.length || 0) + " rules";
+      el("events").replaceChildren();
+      el("auditnote").textContent = d?.audit.length ? "" : "No execution attempts recorded.";
+      for (const a of d?.audit || []) {
+        const tr = node("tr", "");
+        for (const value of [a.attempt, tasks[a.task] || a.task, a.outcome, a.retry, a.reason || "—"])
+          tr.append(node("td", value));
+        el("events").append(tr);
+      }
+    }
+    async function job(message, fn) {
+      if (busy) return;
+      busy = true;
+      buttons();
+      el("notice").textContent = message;
+      try {
+        const note = await fn();
+        el("notice").textContent = note || "";
+      } catch (e) {
+        show(null);
+        loaded = false;
+        el("notice").textContent =
+          e.name === "TimeoutError"
+            ? "Outcome uncertain. Reload saved runs and inspect the audit before retrying."
+            : e.message;
+      } finally {
+        busy = false;
+        buttons();
+      }
+    }
+    async function select(id) {
+      show(null);
+      if (id) show(await api("/runs/" + id));
+    }
+    async function list(id) {
+      const runs = await api("/runs");
+      el("runs").replaceChildren(new Option("Select a run", ""));
+      for (const r of runs)
+        el("runs").add(
+          new Option(
+            new Date(r.created_at).toLocaleString() +
+              " · " +
+              r.run_id.slice(0, 8) +
+              " · " +
+              (r.decision || "Pending"),
+            r.run_id,
+          ),
+        );
+      loaded = true;
+      el("runs").value = id || "";
+      await select(id);
+    }
+    el("runs").onchange = () => job("Checking saved evidence…", () => select(el("runs").value));
+    el("reload").onclick = () => job("Reloading…", () => list(el("runs").value));
+    el("start").onclick = () =>
+      job("Reading MCP summaries and checking policies…", async () => {
+        const r = await api("/runs", {});
+        await list(r.run_id);
+        return r.run_id
+          ? "Plan saved. Open Human review to inspect it."
+          : "All goals met. No plan required.";
+      });
+    function decide(choice) {
+      const d = active;
+      if (!d || busy || !confirm(choice + " the displayed simulation plan for run " + d.run_id + "?"))
+        return;
+      job("Verifying the plan and saving your decision…", async () => {
+        await api("/runs/" + d.run_id + "/decision", { choice, revision: d.revision });
+        await list(d.run_id);
+        return choice === "APPROVE"
+          ? "Approved. Open Execution to run the simulation."
+          : "Rejected. No simulation was run.";
+      });
+    }
+    el("approve").onclick = () => decide("APPROVE");
+    el("deny").onclick = () => decide("REJECT");
+    el("simulate").onclick = () =>
+      job("Checking approval and recording simulation results…", async () => {
+        const id = active.run_id;
+        await api("/runs/" + id + "/simulate", {});
+        await select(id);
+        return "Simulation complete. Inspect the audit log for saved or reused results.";
+      });
+    show(null);
+  </script>
+</html>

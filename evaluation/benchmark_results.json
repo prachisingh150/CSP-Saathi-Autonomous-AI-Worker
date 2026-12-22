@@ -1,0 +1,269 @@
+{
+  "scope": "Synthetic intent classification only. One pass. Errors count as incorrect.",
+  "cases": 15,
+  "cost": "No paid API calls. Hardware, electricity and setup costs unmeasured.",
+  "privacy": "Rules run in process. Optional Ollama receives synthetic questions on loopback.",
+  "routing": "Python ranks goals. The assistant uses rules on model failure or known-intent disagreement.",
+  "rules": {
+    "attempted": 15,
+    "errors": 0,
+    "correct": 11,
+    "accuracy_pct": 73.33,
+    "median_success_ms": 0.0175,
+    "first_attempt_ms": 0.3858,
+    "rows": [
+      {
+        "question": "What should I review first?",
+        "expected": "priority",
+        "predicted": "priority",
+        "correct": true,
+        "error": null,
+        "ms": 0.3858000272884965
+      },
+      {
+        "question": "Sabse pehle kya dekhu?",
+        "expected": "priority",
+        "predicted": "priority",
+        "correct": true,
+        "error": null,
+        "ms": 0.009600014891475439
+      },
+      {
+        "question": "Which area needs the most attention?",
+        "expected": "priority",
+        "predicted": "unknown",
+        "correct": false,
+        "error": null,
+        "ms": 0.9671000298112631
+      },
+      {
+        "question": "What is my monthly income?",
+        "expected": "income",
+        "predicted": "income",
+        "correct": true,
+        "error": null,
+        "ms": 0.024300010409206152
+      },
+      {
+        "question": "Meri kamai kitni hai?",
+        "expected": "income",
+        "predicted": "income",
+        "correct": true,
+        "error": null,
+        "ms": 0.01580000389367342
+      },
+      {
+        "question": "How much did we earn?",
+        "expected": "income",
+        "predicted": "unknown",
+        "correct": false,
+        "error": null,
+        "ms": 0.016000005416572094
+      },
+      {
+        "question": "How many active customers do I have?",
+        "expected": "customers",
+        "predicted": "customers",
+        "correct": true,
+        "error": null,
+        "ms": 0.020599982235580683
+      },
+      {
+        "question": "Kitne grahak active hain?",
+        "expected": "customers",
+        "predicted": "customers",
+        "correct": true,
+        "error": null,
+        "ms": 0.016000005416572094
+      },
+      {
+        "question": "How many people are actively using our services?",
+        "expected": "customers",
+        "predicted": "unknown",
+        "correct": false,
+        "error": null,
+        "ms": 0.025799963623285294
+      },
+      {
+        "question": "How many pending requests are there?",
+        "expected": "requests",
+        "predicted": "requests",
+        "correct": true,
+        "error": null,
+        "ms": 0.019899976905435324
+      },
+      {
+        "question": "Kitne tickets pending hain?",
+        "expected": "requests",
+        "predicted": "requests",
+        "correct": true,
+        "error": null,
+        "ms": 0.016700010746717453
+      },
+      {
+        "question": "How many service issues are still open?",
+        "expected": "requests",
+        "predicted": "unknown",
+        "correct": false,
+        "error": null,
+        "ms": 0.022799998987466097
+      },
+      {
+        "question": "What is the weather today?",
+        "expected": "unknown",
+        "predicted": "unknown",
+        "correct": true,
+        "error": null,
+        "ms": 0.017400016076862812
+      },
+      {
+        "question": "Tell me a joke.",
+        "expected": "unknown",
+        "predicted": "unknown",
+        "correct": true,
+        "error": null,
+        "ms": 0.014299992471933365
+      },
+      {
+        "question": "Kal ka temperature kya hai?",
+        "expected": "unknown",
+        "predicted": "unknown",
+        "correct": true,
+        "error": null,
+        "ms": 0.01750001683831215
+      }
+    ]
+  },
+  "model": "qwen2.5:1.5b",
+  "ollama": {
+    "attempted": 15,
+    "errors": 0,
+    "correct": 11,
+    "accuracy_pct": 73.33,
+    "median_success_ms": 1103.6031,
+    "first_attempt_ms": 15504.2302,
+    "rows": [
+      {
+        "question": "What should I review first?",
+        "expected": "priority",
+        "predicted": "income",
+        "correct": false,
+        "error": null,
+        "ms": 15504.230200021993
+      },
+      {
+        "question": "Sabse pehle kya dekhu?",
+        "expected": "priority",
+        "predicted": "unknown",
+        "correct": false,
+        "error": null,
+        "ms": 1043.3764000190422
+      },
+      {
+        "question": "Which area needs the most attention?",
+        "expected": "priority",
+        "predicted": "unknown",
+        "correct": false,
+        "error": null,
+        "ms": 1146.3379000197165
+      },
+      {
+        "question": "What is my monthly income?",
+        "expected": "income",
+        "predicted": "income",
+        "correct": true,
+        "error": null,
+        "ms": 1497.124299989082
+      },
+      {
+        "question": "Meri kamai kitni hai?",
+        "expected": "income",
+        "predicted": "unknown",
+        "correct": false,
+        "error": null,
+        "ms": 949.7200999758206
+      },
+      {
+        "question": "How much did we earn?",
+        "expected": "income",
+        "predicted": "income",
+        "correct": true,
+        "error": null,
+        "ms": 1248.6001999932341
+      },
+      {
+        "question": "How many active customers do I have?",
+        "expected": "customers",
+        "predicted": "customers",
+        "correct": true,
+        "error": null,
+        "ms": 1014.558799972292
+      },
+      {
+        "question": "Kitne grahak active hain?",
+        "expected": "customers",
+        "predicted": "customers",
+        "correct": true,
+        "error": null,
+        "ms": 1342.0573000330478
+      },
+      {
+        "question": "How many people are actively using our services?",
+        "expected": "customers",
+        "predicted": "customers",
+        "correct": true,
+        "error": null,
+        "ms": 1104.9700999865308
+      },
+      {
+        "question": "How many pending requests are there?",
+        "expected": "requests",
+        "predicted": "requests",
+        "correct": true,
+        "error": null,
+        "ms": 971.6290000360459
+      },
+      {
+        "question": "Kitne tickets pending hain?",
+        "expected": "requests",
+        "predicted": "requests",
+        "correct": true,
+        "error": null,
+        "ms": 1103.6030999966897
+      },
+      {
+        "question": "How many service issues are still open?",
+        "expected": "requests",
+        "predicted": "requests",
+        "correct": true,
+        "error": null,
+        "ms": 1005.8175000012852
+      },
+      {
+        "question": "What is the weather today?",
+        "expected": "unknown",
+        "predicted": "unknown",
+        "correct": true,
+        "error": null,
+        "ms": 931.7515000002459
+      },
+      {
+        "question": "Tell me a joke.",
+        "expected": "unknown",
+        "predicted": "unknown",
+        "correct": true,
+        "error": null,
+        "ms": 1149.1639000014402
+      },
+      {
+        "question": "Kal ka temperature kya hai?",
+        "expected": "unknown",
+        "predicted": "unknown",
+        "correct": true,
+        "error": null,
+        "ms": 778.1784000108019
+      }
+    ]
+  },
+  "complete": true
+}

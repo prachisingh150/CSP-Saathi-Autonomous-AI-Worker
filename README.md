@@ -1,316 +1,174 @@
-# CSP साथी — Autonomous AI Business Growth Worker
+# CSP Saathi
 
-An AI-driven business growth assistant designed to support
-a Customer Service Point (CSP) entrepreneur in improving
-business performance, customer engagement and service delivery.
+**An AI business growth worker for Customer Service Point operators**
 
-## 1. Problem Statement
+A CSP operator starts the month with falling commission income, fewer active customers than planned and a growing service backlog. Which problem deserves attention first?
 
-A simulated CSP entrepreneur is experiencing declining
-commission income, reduced customer activity and unresolved
-service requests.
+Saathi compares each gap with its target, proposes internal reviews and shows the policies behind the plan. The operator can approve or reject it. A separate simulation records what the worker would do, and an audit log shows what happened on each attempt.
 
-The objective is to develop an autonomous AI worker capable
-of identifying business problems, planning appropriate actions,
-following operating policies and measuring progress towards
-business goals.
+**Demo scope** · Local prototype using synthetic data. It sends no customer messages, moves no money and makes no changes to recorded business metrics.
 
-## 2. Business Baseline
+[Run locally](#run-locally) · [Demo walkthrough](#demo-walkthrough) · [Evaluation](#evaluation) · [Architecture](docs/ARCHITECTURE.md)
 
-The project uses entirely synthetic business data.
+## Why pending requests come first
 
-| Metric | Baseline |
-|---|---:|
-| Total customers | 500 |
-| Active customers | 350 |
-| Inactive customers | 150 |
-| Previous period income | ₹21,000 |
-| Current period income | ₹17,000 |
-| Income decline | 19.05% |
-| Total service requests | 100 |
-| Unresolved requests | 45 |
-| Overdue requests | 30 |
-| Reactivation candidates before consent checks | 130 |
+| Metric | Starting value | Goal | Gap | Gap as a share of the goal |
+|---|---:|---:|---:|---:|
+| Monthly commission | ₹17,000 | ≥ ₹19,550 | ₹2,550 | 13.04% |
+| Active customers | 350 | ≥ 400 | 50 | 12.50% |
+| Unresolved requests | 45 | ≤ 15 | 30 | 200.00% |
 
-## 3. Business Goals
+The operator has 30 requests above a limit of 15. Dividing 30 by 15 gives a relative gap of 200%. This makes the backlog the first priority. The planner still proposes reviews for all three missed goals. For requests, it flags overdue items for review first.
 
-| Metric | Current | Target |
-|---|---:|---:|
-| Commission income | ₹17,000 | ₹19,550 |
-| Active customers | 350 | 400 |
-| Unresolved requests | 45 | ≤ 15 |
+## What an approved simulation saves
 
-The simulated goal period runs from 1 December 2026
-to 30 December 2026.
+Open **Execution** to inspect the saved work for each approved task. In the recorded example, the operator received three outputs.
 
-These targets represent intended outcomes. Their achievement
-has not yet been demonstrated.
+| Review | What the operator sees |
+|---|---|
+| Pending requests | Five request IDs in due-date order, starting with REQ0068. Request statuses stay unchanged. |
+| Inactive customers | Five IDs ranked by days since the last completed service. The longest gap was 84 days. Each row requires policy review before any follow-up. |
+| Service income | Five services ranked by commission decline. Money Transfer Assistance accounted for ₹1,400 of the ₹4,000 drop from P2 to P3. |
 
-## 4. Implementation Status
+The ₹4,000 decline describes historical synthetic data. The [30-day comparison](#evaluation) separately models what might happen under assumed assistance.
 
-### Completed
+## How it works
 
-- Synthetic customer data generation
-- Service catalogue generation
-- Historical service transactions
-- Customer service requests
-- Business goal definition
-- Synthetic operating procedures
-- Policy validation
-- PostgreSQL database integration
-- Database schema and integrity constraints
-- Business performance analytics
-- Automated testing
+| Component | Responsibility |
+|---|---|
+| HTML, CSS and JavaScript | Display business metrics, policy evidence, decisions and execution history in Studio. |
+| FastAPI and PostgreSQL | Serve business summaries and persist plan snapshots, approval decisions, results and audit events. |
+| LangGraph and MCP | Coordinate diagnosis, planning and policy checks. The diagnosis step reads business summaries through MCP tools. |
+| ChromaDB and source validation | Retrieve required policy passages by ID and check them against source records. Missing evidence blocks the plan. |
+| Python rules and optional local Qwen | Python ranks goal gaps. In Ask Saathi, Qwen can suggest a question topic. The model cannot grant approval. |
 
-### Planned
+The [architecture guide](docs/ARCHITECTURE.md) maps dashboard pages to API routes and shows the decision flow.
 
-- Context retrieval and source validation
-- Retrieval-Augmented Generation (RAG)
-- Tool permissions and execution controls
-- Agent orchestration
-- Human-in-the-loop approvals
-- Persistent memory and checkpoints
-- Failure recovery
-- Inference strategy comparison
-- Hindi user interface
-- End-to-end evaluation
+## Run locally
 
-## 5. Technology Stack
+Use Python 3.12, Windows PowerShell and Docker Desktop with Docker Compose. Run commands from the repository root. The first policy index build may need internet access to download the embedding model.
 
-| Component | Technology | Status |
-|---|---|---|
-| Programming language | Python 3.12 | Implemented |
-| Database | PostgreSQL 16 | Implemented |
-| Containerization | Docker Compose | Implemented |
-| Data processing | Pandas | Implemented |
-| Synthetic data | Faker | Implemented |
-| Database driver | Psycopg | Implemented |
-| Testing | Pytest | Implemented |
-| Vector retrieval | ChromaDB | Planned |
-| Agent orchestration | LangGraph | Planned |
-| Backend API | FastAPI | Planned |
-| User interface | Streamlit | Planned |
-
-## 6. Project Structure
-
-```text
-CSP-Saathi-Autonomous-AI-Worker/
-├── data/
-│   ├── synthetic/
-│   ├── policies/
-│   │   └── operating_procedures.json
-│   ├── generate_data.py
-│   ├── generate_requests.py
-│   ├── generate_goals.py
-│   └── validate_policies.py
-├── database/
-│   ├── connection.py
-│   ├── schema.sql
-│   ├── init_db.py
-│   ├── load_data.py
-│   └── analytics.py
-├── docs/
-│   ├── BUSINESS_CONTEXT.md
-│   ├── GOALS.md
-│   ├── ARCHITECTURE_DECISIONS.md
-│   └── LEARNING_NOTE.md
-├── tests/
-│   ├── test_analytics.py
-│   └── test_policies.py
-├── .env.example
-├── .gitignore
-├── docker-compose.yml
-├── requirements.txt
-└── README.md
-```
-
-## 7. Installation and Setup
-
-### Prerequisites
-
-- Python 3.12
-- Docker Desktop
-- Git
-
-The following commands use Windows PowerShell.
-
-### Clone the repository
-
-```powershell
-git clone https://github.com/prachisingh150/CSP-Saathi-Autonomous-AI-Worker.git
-cd CSP-Saathi-Autonomous-AI-Worker
-```
-
-### Create a virtual environment
+### 1. Prepare a fresh environment
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-```
-
-### Install dependencies
-
-```powershell
 python -m pip install -r requirements.txt
+python -m pip check
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-### Configure environment variables
+The Studio workflow requires FastAPI, Uvicorn, HTTPX and LangGraph. If the dependency file does not yet include them, install the missing packages in the active virtual environment.
 
 ```powershell
-Copy-Item .env.example .env
+python -m pip install fastapi uvicorn httpx langgraph
 ```
 
-Set a secure local PostgreSQL password in `.env`.
+Set the PostgreSQL database, user, password, host and port in the local `.env` file. The Compose configuration defaults to host port `5433`. Use a dedicated demo database.
 
-Use the configured host port for PostgreSQL.
+If `CSP_API_KEY` is missing or blank, generate a key locally.
 
-Never commit actual credentials.
+```powershell
+python -c "import secrets; print(secrets.token_hex(32))"
+```
 
-### Start PostgreSQL
+Set `CSP_API_KEY` in `.env` to the generated 64 lowercase hexadecimal characters. Keep the key and `.env` out of Git, screenshots and recordings. This is a local application key. The default workflow requires no paid model API.
+
+### 2. Initialize the demo data and policies
+
+Use the supplied CSV files in `data/synthetic/`. If they are absent, run `python data/generate_data.py`, then `python data/generate_requests.py`, then `python data/generate_goals.py` before loading the database.
 
 ```powershell
 docker compose up -d --wait
-```
-
-### Verify database connectivity
-
-```powershell
-python database/connection.py
-```
-
-### Initialize database tables
-
-```powershell
 python database/init_db.py
-```
-
-## 8. Synthetic Data
-
-The repository includes pre-generated synthetic datasets.
-
-To regenerate the datasets for a fresh database, execute
-the following commands in order.
-
-```powershell
-python data/generate_data.py
-python data/generate_requests.py
-python data/generate_goals.py
-```
-
-### Dataset Summary
-
-| Dataset | Records |
-|---|---:|
-| Customers | 500 |
-| Services | 5 |
-| Service history | 7,020 |
-| Service requests | 100 |
-| Business goals | 3 |
-| Operating policies | 7 |
-| Total | 7,635 |
-
-## 9. Validate Operating Policies
-
-```powershell
 python data/validate_policies.py
-```
-
-Policy validation checks include:
-
-- Required policy fields
-- Approval status
-- Effective dates
-- Expiration dates
-- Duplicate policies
-- Invalid policy versions
-- Missing mandatory policies
-- Empty rules
-
-## 10. Load Data into PostgreSQL
-
-```powershell
 python -m database.load_data
+python -m retrieval.vector_store
+python -m retrieval.vector_store --verify
 ```
 
-The loader is designed to support repeated execution
-without creating duplicate records.
+### 3. Launch Studio
 
-Run the command again to verify idempotency.
-
-## 11. Run Business Analytics
+For an existing setup, activate the environment, start PostgreSQL and launch Studio. Skip initialization when the data and policy index are already present.
 
 ```powershell
-python -m database.analytics
+docker compose up -d --wait
+python -m uvicorn frontend.studio:app --host 127.0.0.1 --port 8001 --reload
 ```
 
-The analytics module evaluates:
+Open [Studio](http://127.0.0.1:8001/studio) and enter the local key. Keep the server terminal open. [API documentation](http://127.0.0.1:8001/docs) is available on the same port.
 
-- Commission income trends
-- Customer activity
-- Income decline
-- Service performance
-- Unresolved requests
-- Overdue requests
-- Reactivation candidates
-- Business goal gaps
+## Demo walkthrough
 
-Business metrics are calculated using deterministic SQL
-queries.
+1. **Overview and Goal gaps** — Compare the three relative gaps. Open Requests to inspect the overdue count.
+2. **AI Worker** — Select **Create plan** once. Note the saved run ID.
+3. **Human review** — Inspect the proposed tasks and policy evidence. Select **Approve simulation**. Approval records permission for that version of the plan.
+4. **Execution and Audit log** — Select **Run simulation**, inspect the saved tables, then select **Replay safely**. Look for `SIMULATED` on the first attempt and `REUSED` on replay. The second attempt reuses the saved result.
+5. **Progress** — Select the same simulated run. Compare the two 30-day scenarios. Saved progress observations are tracked separately.
+6. **Ask Saathi** — Ask “What is my monthly income?” Leave Local Qwen unchecked to use the rules-only path.
 
-## 12. Automated Testing
+To demonstrate rejection, create a separate plan and reject it. The simulation button should be disabled and the audit log should show no execution attempts for that run.
 
-Ensure PostgreSQL is running and the synthetic data
-has been loaded.
+## Evaluation
+
+### 30-day synthetic comparison
+
+Both scenarios use the same starting data and random seed (71). The assisted scenario applies assumed effects for verified review tasks.
+
+| Metric | Control | Assisted | Difference | Assisted goal |
+|---|---:|---:|---:|---|
+| Monthly commission | ₹17,068 | ₹17,256 | +₹188 | ₹2,294 short |
+| Active customers | 357 | 376 | +19 | 24 short |
+| Unresolved requests | 27 | 10 | 17 fewer | Met |
+
+The assisted scenario meets one goal. Monthly income becomes the next priority. **₹188 is a simulated difference between scenarios. Real business impact remains unmeasured.**
+
+To reproduce the comparison, replace the prompt value with the full UUID from a successfully simulated run.
 
 ```powershell
-python -m pytest tests -v
+$runId = Read-Host "Full simulated run ID"
+python -m evaluation.impact --run-id $runId --seed 71
 ```
 
-### Day 1 Test Results
+### Intent classification
 
-| Test Category | Passed |
-|---|---:|
-| Business analytics | 30 |
-| Policy validation | 12 |
-| Total | 42 |
+In one local run, Python rules and Ollama with `qwen2.5:1.5b` each classified 11 of 15 synthetic questions correctly (73.33%). Median successful latency was approximately 0.018 ms for rules and 1,104 ms for Ollama. These timings depend on hardware. The sample covers question topics only.
 
-These tests cover the current data and analytics layer.
+Run the rules benchmark with `python -m evaluation.benchmark`. For the optional comparison, start Ollama with the model available locally. The following command writes the report displayed under **Walkthrough → AI benchmark**.
 
-Agent behaviour, failure recovery and autonomous execution
-will be evaluated separately.
+```powershell
+python -m evaluation.benchmark --local --out evaluation/benchmark_results.json
+```
 
-## 13. Safety and Privacy
+## Verification
 
-- All customer data is synthetic.
-- Operating procedures are fictional.
-- No real financial transactions are performed.
-- No real customers are contacted.
-- Credentials are excluded from version control.
-- Human approval and execution safeguards are planned
-  for the agent workflow.
+Run the test suite in a second terminal with the same virtual environment activated.
 
-## 14. Documentation
+```powershell
+python -m pytest tests -q --tb=line
+python -m pip check
+```
 
-- [Business Context](docs/BUSINESS_CONTEXT.md)
-- [Business Goals](docs/GOALS.md)
-- [Architecture Decisions](docs/ARCHITECTURE_DECISIONS.md)
-- [Learning Note](docs/LEARNING_NOTE.md)
+The recorded local run passed **276 tests and 6 subtests**. These include checks for approval, rejection, policy changes, replay, goal ranking and API responses.
 
-## 15. Development Approach
+For the optional browser check, keep Studio running, install Google Chrome and use a newly simulated run with all three reviews and nonempty tables. Older runs may lack saved outputs. Enter the unique first eight characters of its ID when prompted. Keep a saved benchmark report available for the final check.
 
-AI assistance has been used for implementation guidance,
-code generation, debugging and explanations.
+```powershell
+python -m pip install playwright
+$runPrefix = Read-Host "Simulated run prefix"
+python verify_dashboard.py $runPrefix
+python verify_execution.py $runPrefix
+```
 
-The project is being developed incrementally through
-local implementation, execution, testing and verification.
+The execution check compares the three saved tables with the run API and verifies income arithmetic. The dashboard checker compares selected dashboard values with API responses across 12 pages. It reads the local key from the environment and blocks workflow writes. All five check groups passed in the recorded demo. Agreement between the UI and API alone cannot establish that the underlying business assumptions are correct.
 
-## 16. Current Limitations
+## Limitations
 
-- Business data is simulated.
-- Business improvements have not yet been demonstrated.
-- Autonomous agent execution is under development.
-- Policy validation currently focuses on structured checks.
-- End-to-end evaluation is pending.
+- This local demo uses a shared key. A multi-user deployment would need individual identities and permissions for reviewers.
+- The operator initiates planning and simulation. Approval is required for the exact reviewed plan.
+- The synthetic comparison models possible outcomes. Measuring actual lift would require independent observations from a real deployment.
+
+Additional evidence is in the [evaluation report](docs/EVALUATION.md) and [synthetic reference trace](traces/reference_run.json). The trace includes mocked decisions.
 
 ## Author
 

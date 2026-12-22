@@ -1,0 +1,567 @@
+﻿{
+  "seed": 71,
+  "tasks": [
+    "REVIEW_BACKLOG",
+    "REVIEW_REACTIVATION",
+    "REVIEW_SERVICE_INCOME"
+  ],
+  "control": {
+    "evaluation": {
+      "metrics": {
+        "monthly_income": {
+          "baseline": "17000",
+          "current": "17068",
+          "target": "19550.0",
+          "unit": "INR",
+          "gap": "2482.0",
+          "met": false,
+          "growth_pct": "0.40"
+        },
+        "active_customers": {
+          "baseline": "350",
+          "current": "357",
+          "target": "400.0",
+          "unit": "COUNT",
+          "gap": "43.0",
+          "met": false
+        },
+        "unresolved_requests": {
+          "baseline": "45",
+          "current": "27",
+          "target": "15.0",
+          "unit": "COUNT",
+          "gap": "12.0",
+          "met": false
+        }
+      },
+      "targets_met": 0,
+      "business_impact": "NOT_MEASURED"
+    },
+    "daily": [
+      {
+        "day": 1,
+        "income": "666",
+        "active": 66,
+        "returned": 0,
+        "recovered": 0,
+        "unresolved": 44
+      },
+      {
+        "day": 2,
+        "income": "1401",
+        "active": 117,
+        "returned": 0,
+        "recovered": 1,
+        "unresolved": 43
+      },
+      {
+        "day": 3,
+        "income": "1901",
+        "active": 157,
+        "returned": 0,
+        "recovered": 0,
+        "unresolved": 42
+      },
+      {
+        "day": 4,
+        "income": "2272",
+        "active": 184,
+        "returned": 0,
+        "recovered": 0,
+        "unresolved": 41
+      },
+      {
+        "day": 5,
+        "income": "2837",
+        "active": 211,
+        "returned": 0,
+        "recovered": 0,
+        "unresolved": 40
+      },
+      {
+        "day": 6,
+        "income": "3640",
+        "active": 244,
+        "returned": 0,
+        "recovered": 0,
+        "unresolved": 39
+      },
+      {
+        "day": 7,
+        "income": "4081",
+        "active": 260,
+        "returned": 0,
+        "recovered": 0,
+        "unresolved": 38
+      },
+      {
+        "day": 8,
+        "income": "4742",
+        "active": 273,
+        "returned": 0,
+        "recovered": 0,
+        "unresolved": 38
+      },
+      {
+        "day": 9,
+        "income": "5351",
+        "active": 287,
+        "returned": 0,
+        "recovered": 0,
+        "unresolved": 37
+      },
+      {
+        "day": 10,
+        "income": "5836",
+        "active": 301,
+        "returned": 1,
+        "recovered": 0,
+        "unresolved": 36
+      },
+      {
+        "day": 11,
+        "income": "6333",
+        "active": 311,
+        "returned": 0,
+        "recovered": 0,
+        "unresolved": 36
+      },
+      {
+        "day": 12,
+        "income": "6829",
+        "active": 319,
+        "returned": 1,
+        "recovered": 0,
+        "unresolved": 35
+      },
+      {
+        "day": 13,
+        "income": "7441",
+        "active": 326,
+        "returned": 0,
+        "recovered": 0,
+        "unresolved": 34
+      },
+      {
+        "day": 14,
+        "income": "7995",
+        "active": 331,
+        "returned": 0,
+        "recovered": 0,
+        "unresolved": 34
+      },
+      {
+        "day": 15,
+        "income": "8669",
+        "active": 337,
+        "returned": 1,
+        "recovered": 0,
+        "unresolved": 34
+      },
+      {
+        "day": 16,
+        "income": "9364",
+        "active": 339,
+        "returned": 0,
+        "recovered": 0,
+        "unresolved": 34
+      },
+      {
+        "day": 17,
+        "income": "9897",
+        "active": 342,
+        "returned": 0,
+        "recovered": 0,
+        "unresolved": 33
+      },
+      {
+        "day": 18,
+        "income": "10393",
+        "active": 344,
+        "returned": 1,
+        "recovered": 0,
+        "unresolved": 32
+      },
+      {
+        "day": 19,
+        "income": "10953",
+        "active": 348,
+        "returned": 0,
+        "recovered": 0,
+        "unresolved": 32
+      },
+      {
+        "day": 20,
+        "income": "11520",
+        "active": 349,
+        "returned": 1,
+        "recovered": 0,
+        "unresolved": 31
+      },
+      {
+        "day": 21,
+        "income": "12024",
+        "active": 350,
+        "returned": 0,
+        "recovered": 0,
+        "unresolved": 30
+      },
+      {
+        "day": 22,
+        "income": "12440",
+        "active": 351,
+        "returned": 0,
+        "recovered": 0,
+        "unresolved": 29
+      },
+      {
+        "day": 23,
+        "income": "12924",
+        "active": 354,
+        "returned": 1,
+        "recovered": 0,
+        "unresolved": 29
+      },
+      {
+        "day": 24,
+        "income": "13373",
+        "active": 355,
+        "returned": 1,
+        "recovered": 0,
+        "unresolved": 29
+      },
+      {
+        "day": 25,
+        "income": "14141",
+        "active": 355,
+        "returned": 0,
+        "recovered": 0,
+        "unresolved": 29
+      },
+      {
+        "day": 26,
+        "income": "14641",
+        "active": 356,
+        "returned": 0,
+        "recovered": 1,
+        "unresolved": 29
+      },
+      {
+        "day": 27,
+        "income": "15321",
+        "active": 357,
+        "returned": 0,
+        "recovered": 0,
+        "unresolved": 28
+      },
+      {
+        "day": 28,
+        "income": "15961",
+        "active": 357,
+        "returned": 0,
+        "recovered": 0,
+        "unresolved": 28
+      },
+      {
+        "day": 29,
+        "income": "16611",
+        "active": 357,
+        "returned": 0,
+        "recovered": 0,
+        "unresolved": 27
+      },
+      {
+        "day": 30,
+        "income": "17068",
+        "active": 357,
+        "returned": 0,
+        "recovered": 0,
+        "unresolved": 27
+      }
+    ]
+  },
+  "assisted": {
+    "evaluation": {
+      "metrics": {
+        "monthly_income": {
+          "baseline": "17000",
+          "current": "17256",
+          "target": "19550.0",
+          "unit": "INR",
+          "gap": "2294.0",
+          "met": false,
+          "growth_pct": "1.51"
+        },
+        "active_customers": {
+          "baseline": "350",
+          "current": "376",
+          "target": "400.0",
+          "unit": "COUNT",
+          "gap": "24.0",
+          "met": false
+        },
+        "unresolved_requests": {
+          "baseline": "45",
+          "current": "10",
+          "target": "15.0",
+          "unit": "COUNT",
+          "gap": "0",
+          "met": true
+        }
+      },
+      "targets_met": 1,
+      "business_impact": "NOT_MEASURED"
+    },
+    "daily": [
+      {
+        "day": 1,
+        "income": "674",
+        "active": 67,
+        "returned": 1,
+        "recovered": 0,
+        "unresolved": 43
+      },
+      {
+        "day": 2,
+        "income": "1413",
+        "active": 119,
+        "returned": 1,
+        "recovered": 1,
+        "unresolved": 41
+      },
+      {
+        "day": 3,
+        "income": "1918",
+        "active": 160,
+        "returned": 1,
+        "recovered": 0,
+        "unresolved": 39
+      },
+      {
+        "day": 4,
+        "income": "2289",
+        "active": 187,
+        "returned": 0,
+        "recovered": 0,
+        "unresolved": 37
+      },
+      {
+        "day": 5,
+        "income": "2877",
+        "active": 217,
+        "returned": 2,
+        "recovered": 1,
+        "unresolved": 35
+      },
+      {
+        "day": 6,
+        "income": "3688",
+        "active": 252,
+        "returned": 1,
+        "recovered": 1,
+        "unresolved": 34
+      },
+      {
+        "day": 7,
+        "income": "4139",
+        "active": 270,
+        "returned": 2,
+        "recovered": 0,
+        "unresolved": 32
+      },
+      {
+        "day": 8,
+        "income": "4800",
+        "active": 283,
+        "returned": 0,
+        "recovered": 0,
+        "unresolved": 32
+      },
+      {
+        "day": 9,
+        "income": "5409",
+        "active": 297,
+        "returned": 0,
+        "recovered": 0,
+        "unresolved": 31
+      },
+      {
+        "day": 10,
+        "income": "5894",
+        "active": 311,
+        "returned": 1,
+        "recovered": 0,
+        "unresolved": 29
+      },
+      {
+        "day": 11,
+        "income": "6391",
+        "active": 321,
+        "returned": 0,
+        "recovered": 0,
+        "unresolved": 28
+      },
+      {
+        "day": 12,
+        "income": "6887",
+        "active": 329,
+        "returned": 1,
+        "recovered": 0,
+        "unresolved": 26
+      },
+      {
+        "day": 13,
+        "income": "7499",
+        "active": 336,
+        "returned": 0,
+        "recovered": 0,
+        "unresolved": 24
+      },
+      {
+        "day": 14,
+        "income": "8063",
+        "active": 342,
+        "returned": 1,
+        "recovered": 0,
+        "unresolved": 23
+      },
+      {
+        "day": 15,
+        "income": "8737",
+        "active": 348,
+        "returned": 1,
+        "recovered": 0,
+        "unresolved": 22
+      },
+      {
+        "day": 16,
+        "income": "9432",
+        "active": 349,
+        "returned": 0,
+        "recovered": 0,
+        "unresolved": 21
+      },
+      {
+        "day": 17,
+        "income": "9975",
+        "active": 353,
+        "returned": 1,
+        "recovered": 0,
+        "unresolved": 19
+      },
+      {
+        "day": 18,
+        "income": "10471",
+        "active": 355,
+        "returned": 1,
+        "recovered": 0,
+        "unresolved": 17
+      },
+      {
+        "day": 19,
+        "income": "11039",
+        "active": 360,
+        "returned": 1,
+        "recovered": 0,
+        "unresolved": 16
+      },
+      {
+        "day": 20,
+        "income": "11606",
+        "active": 361,
+        "returned": 1,
+        "recovered": 0,
+        "unresolved": 14
+      },
+      {
+        "day": 21,
+        "income": "12114",
+        "active": 363,
+        "returned": 1,
+        "recovered": 0,
+        "unresolved": 12
+      },
+      {
+        "day": 22,
+        "income": "12538",
+        "active": 365,
+        "returned": 1,
+        "recovered": 0,
+        "unresolved": 10
+      },
+      {
+        "day": 23,
+        "income": "13022",
+        "active": 368,
+        "returned": 1,
+        "recovered": 0,
+        "unresolved": 10
+      },
+      {
+        "day": 24,
+        "income": "13481",
+        "active": 370,
+        "returned": 2,
+        "recovered": 0,
+        "unresolved": 10
+      },
+      {
+        "day": 25,
+        "income": "14267",
+        "active": 372,
+        "returned": 2,
+        "recovered": 0,
+        "unresolved": 10
+      },
+      {
+        "day": 26,
+        "income": "14767",
+        "active": 373,
+        "returned": 0,
+        "recovered": 1,
+        "unresolved": 10
+      },
+      {
+        "day": 27,
+        "income": "15447",
+        "active": 374,
+        "returned": 0,
+        "recovered": 0,
+        "unresolved": 10
+      },
+      {
+        "day": 28,
+        "income": "16087",
+        "active": 374,
+        "returned": 0,
+        "recovered": 0,
+        "unresolved": 10
+      },
+      {
+        "day": 29,
+        "income": "16795",
+        "active": 375,
+        "returned": 1,
+        "recovered": 1,
+        "unresolved": 10
+      },
+      {
+        "day": 30,
+        "income": "17256",
+        "active": 376,
+        "returned": 1,
+        "recovered": 0,
+        "unresolved": 10
+      }
+    ]
+  },
+  "difference_inr": "188",
+  "trends": {
+    "monthly_income": "IMPROVED",
+    "active_customers": "IMPROVED",
+    "unresolved_requests": "IMPROVED"
+  },
+  "next_focus": "monthly_income",
+  "interpretation": "Synthetic assumptions only. Real business impact not measured.",
+  "source": "WHAT_IF_PREVIEW"
+}
